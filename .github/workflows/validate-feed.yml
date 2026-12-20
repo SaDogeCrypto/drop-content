@@ -1,0 +1,26 @@
+name: Validate feed
+
+# Blocks a bad feed before it can be published. The app rejects the WHOLE feed if any
+# one drop is invalid, so a failing check here means "do not merge".
+on:
+  pull_request:
+    paths: ["weekly-drop-feed.json", "staging/**", "schema/**"]
+  push:
+    branches: [main]
+    paths: ["weekly-drop-feed.json", "schema/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - name: Live feed
+        run: python schema/validate_feed.py weekly-drop-feed.json
+      - name: Staged feeds
+        run: |
+          shopt -s nullglob
+          for f in staging/*.json; do echo "== $f"; python schema/validate_feed.py "$f"; done

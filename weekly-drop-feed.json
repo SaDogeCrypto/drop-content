@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "drops": [
+    {
+      "id": "2026-w51",
+      "dropName": "Soft Light",
+      "startsAt": "2026-12-14T00:00:00Z",
+      "duration": 604800,
+      "shotIDs": [
+        "front_neutral",
+        "soft_smile",
+        "three_quarter_left",
+        "three_quarter_right",
+        "strong_look",
+        "look_away"
+      ],
+      "outputTemplateID": "freeze-frame",
+      "music": {
+        "title": "Oww So Cutiii",
+        "artistName": "PhuTran",
+        "duration": "0:17",
+        "searchQuery": "Oww So Cutiii PhuTran",
+        "thumbnailURL": "",
+        "soundURL": "",
+        "suggestedCaption": "#drop #selfie #photodump #owwsocutiii",
+        "bpm": 75
+      }
+    },
+    {
+      "id": "2026-w52",
+      "dropName": "Turn and Smile",
+      "startsAt": "2026-12-21T00:00:00Z",
+      "duration": 604800,
+      "shotIDs": [
+        "front_neutral",
+        "gentle_smile",
+        "three_quarter_left_smile",
+        "three_quarter_right_smile",
+        "head_tilt",
+        "look_away"
+      ],
+      "outputTemplateID": "freeze-frame",
+      "music": {
+        "title": "Oww So Cutiii",
+        "artistName": "PhuTran",
+        "duration": "0:17",
+        "searchQuery": "Oww So Cutiii PhuTran",
+        "thumbnailURL": "",
+        "soundURL": "",
+        "suggestedCaption": "#drop #selfie #photodump",
+        "bpm": 75
+      }
+    }
+  ]
+}
