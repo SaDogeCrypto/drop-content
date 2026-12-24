@@ -9,9 +9,12 @@ when any one drop has a problem, so anything printed as ERROR here would blank t
 Exit 0 = safe to publish. Exit 1 = do not publish. Warnings do not fail the run.
 """
 import argparse, datetime, json, os, sys
+from urllib.parse import unquote
 from jsonschema import Draft202012Validator, FormatChecker
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SITE = "https://sadogecrypto.github.io/drop-content/"  # where GitHub Pages serves this repo
 
 
 def ts(s):
@@ -29,7 +32,40 @@ def drop_end(d):
     return ts(d["endsAt"])
 
 
-def check(feed, schema, builtin, outputs, now=None):
+def check_shots(feed, builtin, root):
+    """Rules for feed-defined poses that the schema cannot express."""
+    errors, warns = [], []
+    used = {s for d in feed["drops"] for s in d["shotIDs"]}
+    for sid, shot in feed.get("shots", {}).items():
+        w = "shots/" + sid
+        if sid in builtin:
+            errors.append("%s: id is already a built-in shot, pick another" % w)
+        if sid not in used:
+            warns.append("%s: no drop uses this pose" % w)
+        for key, limit in (("cue", 8), ("text", 4)):
+            if not shot[key].strip():
+                errors.append("%s: %s is blank" % (w, key))
+            elif len(shot[key].split()) >= limit:
+                warns.append("%s: %s should be under %d words" % (w, key, limit))
+        for key in ("imageURL", "audioURL"):
+            url = shot.get(key)
+            if not url:
+                continue
+            if not url.startswith(SITE):
+                warns.append("%s: %s is hosted outside this repo, so it is not checked" % (w, key))
+                continue
+            path = unquote(url[len(SITE):])
+            full = os.path.realpath(os.path.join(root, path))
+            if not full.startswith(os.path.join(os.path.realpath(root), "shots") + os.sep):
+                errors.append("%s: %s must point into shots/" % (w, key))
+            elif not os.path.isfile(full):
+                errors.append("%s: %s file is missing: %s" % (w, key, path))
+            elif os.path.getsize(full) == 0:
+                errors.append("%s: %s file is empty: %s" % (w, key, path))
+    return errors, warns
+
+
+def check(feed, schema, builtin, outputs, now=None, root=ROOT):
     errors, warns = [], []
     v = Draft202012Validator(schema, format_checker=FormatChecker())
     for e in sorted(v.iter_errors(feed), key=lambda e: [str(p) for p in e.path]):
@@ -51,6 +87,10 @@ def check(feed, schema, builtin, outputs, now=None):
             errors.append("%s overlaps %s by %d s" % (a["id"], b["id"], -gap))
         elif gap > 0:
             warns.append("gap of %d s between %s and %s: the app shows no active drop" % (gap, a["id"], b["id"]))
+    e, w = check_shots(feed, builtin, root)
+    errors += e
+    warns += w
+    known = set(builtin) | set(feed.get("shots", {}))
     for d in feed["drops"]:
         w, m = d["id"], d["music"]
         tpl = d["outputTemplateID"]
@@ -60,8 +100,10 @@ def check(feed, schema, builtin, outputs, now=None):
         else:
             need = outputs[tpl]
         for s in d["shotIDs"]:
-            if s not in builtin:
-                errors.append("%s: unknown shot %r (app has %d built-in shots)" % (w, s, len(builtin)))
+            if s not in known:
+                errors.append("%s: unknown shot %r (not built in, and not defined in shots)" % (w, s))
+        if any(s in known and s not in builtin for s in d["shotIDs"]):
+            warns.append("%s: uses feed poses; app builds that cannot read them skip this drop" % w)
         if len(set(d["shotIDs"])) != len(d["shotIDs"]):
             warns.append("%s: a shot appears twice" % w)
         beats = m.get("beats")

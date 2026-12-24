@@ -37,7 +37,10 @@
     },
     "shots": {
       "type": "object",
-      "description": "PLANNED. Server-defined shots. Not read by the app yet.",
+      "description": "Poses defined by the feed, keyed by shot id. A drop uses one by listing its id in shotIDs, mixed freely with built-in shots. PLANNED: not read by the app yet.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
       "additionalProperties": {
         "$ref": "#/$defs/shot"
       }
@@ -50,8 +53,10 @@
         "name",
         "cue",
         "text",
-        "imageURL"
+        "imageURL",
+        "framing"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -60,7 +65,7 @@
         "cue": {
           "type": "string",
           "minLength": 1,
-          "description": "Spoken line, under 8 words"
+          "description": "Spoken line, under 8 words. Always required: the phone speaks it when there is no audioURL or the file cannot load."
         },
         "text": {
           "type": "string",
@@ -69,7 +74,20 @@
         },
         "imageURL": {
           "type": "string",
-          "pattern": "^https://"
+          "pattern": "^https://\\S+\\.(jpg|jpeg|png)$",
+          "description": "Pose picture, portrait 9:16 like the built-in ones (1080x1920). Host it in shots/."
+        },
+        "audioURL": {
+          "type": "string",
+          "pattern": "^https://\\S+\\.(mp3|m4a)$",
+          "description": "Optional recorded voice line. Leave it out to use on-device speech of cue. Host it in shots/."
+        },
+        "framing": {
+          "enum": [
+            "close_up",
+            "full_body"
+          ],
+          "description": "close_up: head and shoulders, like every built-in shot. full_body: head and feet must be in frame."
         },
         "tags": {
           "type": "array",
