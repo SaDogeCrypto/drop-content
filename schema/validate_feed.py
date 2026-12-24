@@ -80,7 +80,15 @@ def check(feed, schema, builtin, outputs, now=None, root=ROOT):
             errors.append("%s: needs duration or endsAt" % d["id"])
     if errors:
         return errors, warns
-    drops = sorted(feed["drops"], key=lambda d: (ts(d["startsAt"]), d["id"]))
+    killed = set(feed.get("killDropIDs", []))
+    live = [d for d in feed["drops"] if d["id"] not in killed]
+    for i in sorted(killed & set(ids)):
+        warns.append("%s: blocked by killDropIDs, the app will not show it" % i)
+    if not live:
+        warns.append("every drop is blocked: the app shows its bundled drop, or No Active Drop")
+    if feed.get("minAppVersion"):
+        warns.append("minAppVersion %s: older apps are locked until they update. Check that this version is live in the App Store" % feed["minAppVersion"])
+    drops = sorted(live, key=lambda d: (ts(d["startsAt"]), d["id"]))
     for a, b in zip(drops, drops[1:]):
         gap = (ts(b["startsAt"]) - drop_end(a)).total_seconds()
         if gap < 0:
@@ -126,7 +134,7 @@ def check(feed, schema, builtin, outputs, now=None, root=ROOT):
             warns.append("%s: no soundURL, users must search by text" % w)
         if now and drop_end(d) < now:
             warns.append("%s: already ended" % w)
-    if now and not any(ts(d["startsAt"]) <= now < drop_end(d) for d in feed["drops"]):
+    if now and not any(ts(d["startsAt"]) <= now < drop_end(d) for d in live):
         warns.append("no drop is active at %s: the app shows noActiveDrop" % now.isoformat())
     return errors, warns
 

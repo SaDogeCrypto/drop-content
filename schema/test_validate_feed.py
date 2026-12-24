@@ -125,6 +125,26 @@ class PoseTests(unittest.TestCase):
         for text in ("outside this repo", "under 4 words", "no drop uses"):
             self.assertIn(text, warns)
 
+    def test_blocked_drop_may_overlap_its_replacement(self):
+        new = dict(self.feed["drops"][0], id="d2")
+        self.feed["drops"].append(new)
+        self.assertRejected("overlaps")
+        self.feed["killDropIDs"] = ["d1"]
+        self.assertTrue(any("d1: blocked" in w for w in self.assertAccepted()))
+
+    def test_all_drops_blocked(self):
+        self.feed["killDropIDs"] = ["d1"]
+        self.assertTrue(any("every drop is blocked" in w for w in self.assertAccepted()))
+
+    def test_min_app_version(self):
+        for good in ("1", "1.2", "1.2.3"):
+            self.feed["minAppVersion"] = good
+            self.assertTrue(any("minAppVersion" in w for w in self.assertAccepted()))
+        for bad in ("", "v1.2", "1.2.3.4", "1.x", 2):
+            with self.subTest(bad):
+                self.feed["minAppVersion"] = bad
+                self.assertRejected("minAppVersion")
+
 
 if __name__ == "__main__":
     unittest.main()
