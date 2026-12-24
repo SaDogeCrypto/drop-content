@@ -26,18 +26,19 @@
     },
     "minAppVersion": {
       "type": "string",
-      "description": "PLANNED. Not read by the app yet."
+      "pattern": "^\\d+(\\.\\d+){0,2}$",
+      "description": "Oldest app version still allowed, like 1.2. Older versions only show an update screen. Never set it above the version live in the App Store."
     },
     "killDropIDs": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "PLANNED. Not read by the app yet."
+      "description": "Drops the app must stop showing, even from its saved copy. Leave the id here until the drop would have ended."
     },
     "shots": {
       "type": "object",
-      "description": "Poses defined by the feed, keyed by shot id. A drop uses one by listing its id in shotIDs, mixed freely with built-in shots. PLANNED: not read by the app yet.",
+      "description": "Poses defined by the feed, keyed by shot id. A drop uses one by listing its id in shotIDs, mixed freely with built-in shots.",
       "propertyNames": {
         "pattern": "^[a-z0-9_]+$"
       },

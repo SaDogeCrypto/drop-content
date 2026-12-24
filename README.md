@@ -21,8 +21,6 @@ Served by GitHub Pages at `https://sadogecrypto.github.io/drop-content/weekly-dr
 
 ## Add a pose to the feed
 
-The app does not read these yet. Until it does, keep them in `staging/`: current builds skip any drop that uses one.
-
 Put the files in `shots/`, define the pose in the feed's top-level `shots`, then list its id in a drop's `shotIDs`. Built-in and feed poses can be mixed.
 
 ```json
@@ -44,6 +42,19 @@ Put the files in `shots/`, define the pose in the feed's top-level `shots`, then
 - `framing` is `close_up` or `full_body`.
 - To change a picture or voice line, add it under a new file name and update the URL. Phones keep the files they already have and never check them for changes.
 - The id must not match a built-in shot. The check fails if a file is missing from `shots/`.
+
+## Pull a drop, or require an update
+
+Both go at the top level of `weekly-drop-feed.json`. The app picks them up the next time it loads the feed, and keeps them for offline use.
+
+```json
+"killDropIDs": ["2027-w02"],
+"minAppVersion": "1.1"
+```
+
+- `killDropIDs` stops the app showing a drop, including from its saved copy. Just deleting the only drop does not: the app falls back to the copy it saved. A replacement drop needs a new id, and may cover the same dates.
+- `minAppVersion` locks older versions behind an update screen. Only set it once that version is live in the App Store, or people have nothing to update to.
+- To undo either one, remove it.
 
 ## Update the shot and template lists
 
