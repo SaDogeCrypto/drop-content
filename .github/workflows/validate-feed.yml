@@ -4,10 +4,10 @@ name: Validate feed
 # one drop is invalid, so a failing check here means "do not merge".
 on:
   pull_request:
-    paths: ["weekly-drop-feed.json", "staging/**", "schema/**"]
+    paths: ["weekly-drop-feed.json", "staging/**", "schema/**", "shots/**"]
   push:
     branches: [main]
-    paths: ["weekly-drop-feed.json", "schema/**"]
+    paths: ["weekly-drop-feed.json", "schema/**", "shots/**"]
 
 jobs:
   validate:
@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install jsonschema
+      - name: Validator tests
+        run: python schema/test_validate_feed.py
       - name: Live feed
         run: python schema/validate_feed.py weekly-drop-feed.json
       - name: Staged feeds
