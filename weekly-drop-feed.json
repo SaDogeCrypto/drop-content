@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T00:00:00Z",
+  "generatedAt": "2026-12-24T15:25:00Z",
   "drops": [
     {
       "id": "2026-w51",
@@ -39,6 +39,31 @@
         "three_quarter_right_smile",
         "head_tilt",
         "look_away"
+      ],
+      "outputTemplateID": "freeze-frame",
+      "music": {
+        "title": "Oww So Cutiii",
+        "artistName": "PhuTran",
+        "duration": "0:17",
+        "searchQuery": "Oww So Cutiii PhuTran",
+        "thumbnailURL": "",
+        "soundURL": "",
+        "suggestedCaption": "#drop #selfie #photodump",
+        "bpm": 75
+      }
+    },
+    {
+      "id": "2026-w53",
+      "dropName": "Year End Glow",
+      "startsAt": "2026-12-28T00:00:00Z",
+      "duration": 604800,
+      "shotIDs": [
+        "front_neutral",
+        "big_smile",
+        "over_shoulder",
+        "eyes_down_soft",
+        "chin_up",
+        "laugh"
       ],
       "outputTemplateID": "freeze-frame",
       "music": {
