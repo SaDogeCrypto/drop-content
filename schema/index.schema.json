@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shoot-index-2",
+  "title": "The list of weeks the app checks",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "updatedAt",
+    "blocked",
+    "shoots"
+  ],
+  "properties": {
+    "format": {
+      "const": 2
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "blocked": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "shoots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "startsAt",
+          "endsAt",
+          "package",
+          "sha256",
+          "needsApp"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "package": {
+            "type": "string",
+            "pattern": "^https://\\S+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "needsApp": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+){0,2}$"
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d+){0,2}$"
+    }
+  }
+}

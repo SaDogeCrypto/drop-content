@@ -1,0 +1,244 @@
+{
+  "format": 2,
+  "id": "turn-and-smile",
+  "name": "Turn and Smile",
+  "caption": "#shootsie #selfie #photodump",
+  "sound": {
+    "title": "Oww So Cutiii",
+    "artist": "PhuTran",
+    "url": "https://www.tiktok.com/search?q=Oww%20So%20Cutiii%20PhuTran",
+    "search": "Oww So Cutiii PhuTran",
+    "length": 17,
+    "beats": [
+      0.8,
+      1.6,
+      2.4,
+      3.2,
+      4.0,
+      4.8
+    ]
+  },
+  "poses": [
+    {
+      "id": "front_neutral",
+      "line": "Look right at me.",
+      "text": "Right at me",
+      "image": "poses/front_neutral.jpg",
+      "voice": "poses/front_neutral.mp3",
+      "framing": "close_up"
+    },
+    {
+      "id": "gentle_smile",
+      "line": "Give me a little smile.",
+      "text": "Little smile",
+      "image": "poses/gentle_smile.jpg",
+      "voice": "poses/gentle_smile.mp3",
+      "framing": "close_up"
+    },
+    {
+      "id": "three_quarter_left_smile",
+      "line": "Turn left and smile.",
+      "text": "Turn and smile",
+      "image": "poses/three_quarter_left_smile.jpg",
+      "voice": "poses/three_quarter_left_smile.mp3",
+      "framing": "close_up"
+    },
+    {
+      "id": "three_quarter_right_smile",
+      "line": "Now the other side.",
+      "text": "Other side",
+      "image": "poses/three_quarter_right_smile.jpg",
+      "voice": "poses/three_quarter_right_smile.mp3",
+      "framing": "close_up"
+    },
+    {
+      "id": "head_tilt",
+      "line": "Tilt your head.",
+      "text": "Little tilt",
+      "image": "poses/head_tilt.jpg",
+      "voice": "poses/head_tilt.mp3",
+      "framing": "close_up"
+    },
+    {
+      "id": "look_away",
+      "line": "Look away.",
+      "text": "Look away",
+      "image": "poses/look_away.jpg",
+      "voice": "poses/look_away.mp3",
+      "framing": "close_up"
+    }
+  ],
+  "style": {
+    "clicks": "on_freeze",
+    "sections": [
+      {
+        "from": 0,
+        "to": 6,
+        "opens": "clear",
+        "background": {
+          "type": "color",
+          "color": "#000000"
+        },
+        "layout": {
+          "type": "full"
+        },
+        "cues": [
+          {
+            "at": 0,
+            "pose": "front_neutral",
+            "show": "clip",
+            "crop": "wide",
+            "freezeAt": 0.33,
+            "resumeAt": 0.67
+          },
+          {
+            "at": 1,
+            "pose": "gentle_smile",
+            "show": "clip",
+            "crop": "wide",
+            "freezeAt": 1.33,
+            "resumeAt": 1.67
+          },
+          {
+            "at": 2,
+            "pose": "three_quarter_left_smile",
+            "show": "clip",
+            "crop": "wide",
+            "freezeAt": 2.33,
+            "resumeAt": 2.67
+          },
+          {
+            "at": 3,
+            "pose": "three_quarter_right_smile",
+            "show": "clip",
+            "crop": "wide",
+            "freezeAt": 3.33,
+            "resumeAt": 3.67
+          },
+          {
+            "at": 4,
+            "pose": "head_tilt",
+            "show": "clip",
+            "crop": "wide",
+            "freezeAt": 4.33,
+            "resumeAt": 4.67
+          },
+          {
+            "at": 5,
+            "pose": "look_away",
+            "show": "clip",
+            "crop": "wide",
+            "freezeAt": 5.33,
+            "resumeAt": 5.67
+          }
+        ],
+        "in": {
+          "move": "cut"
+        },
+        "during": {
+          "move": "drift",
+          "intensity": "low"
+        },
+        "out": {
+          "move": "cut"
+        },
+        "look": {
+          "color": "color",
+          "whenFrozen": "bw",
+          "border": "none",
+          "shadow": false
+        },
+        "changes": [],
+        "accents": [
+          {
+            "at": 0.33,
+            "type": "flash",
+            "intensity": "high",
+            "color": "#FFFFFF"
+          },
+          {
+            "at": 1.33,
+            "type": "flash",
+            "intensity": "high",
+            "color": "#FFFFFF"
+          },
+          {
+            "at": 2.33,
+            "type": "flash",
+            "intensity": "high",
+            "color": "#FFFFFF"
+          },
+          {
+            "at": 3.33,
+            "type": "flash",
+            "intensity": "high",
+            "color": "#FFFFFF"
+          },
+          {
+            "at": 4.33,
+            "type": "flash",
+            "intensity": "high",
+            "color": "#FFFFFF"
+          },
+          {
+            "at": 5.33,
+            "type": "flash",
+            "intensity": "high",
+            "color": "#FFFFFF"
+          }
+        ]
+      }
+    ],
+    "overlays": []
+  },
+  "files": {
+    "poses/front_neutral.jpg": {
+      "bytes": 176361,
+      "sha256": "e3b39fbe450f7c301bf88cb81b2c875e6183989484fce90e8db3c1f2115f0f21"
+    },
+    "poses/front_neutral.mp3": {
+      "bytes": 58031,
+      "sha256": "c91b8e21e5df47fbb279f98d190dd52a6e9d90a81c53c7db57abc879b55e3214"
+    },
+    "poses/gentle_smile.jpg": {
+      "bytes": 153634,
+      "sha256": "f347de54de6a9c9eb8e39531a11b4cbf02724742a34a984dc3ce22fb12a45a44"
+    },
+    "poses/gentle_smile.mp3": {
+      "bytes": 63047,
+      "sha256": "1e2ac9ef6c9974706f66d0ab47566ba6ab753ffc99b310f08c101b10dbdc19ea"
+    },
+    "poses/three_quarter_left_smile.jpg": {
+      "bytes": 174529,
+      "sha256": "ff4df070887848f41747e129895202ccbd9aece693454d2fb0768ca1f95ad59a"
+    },
+    "poses/three_quarter_left_smile.mp3": {
+      "bytes": 73078,
+      "sha256": "e5a2713b9068c362667d06976eba7c4035ac6497fe9edaaa61c7c67ac09436cc"
+    },
+    "poses/three_quarter_right_smile.jpg": {
+      "bytes": 174327,
+      "sha256": "ef31076688d715253e33d0b0237b5030cd9fc4a6001c27b15d0898d9c6400a9a"
+    },
+    "poses/three_quarter_right_smile.mp3": {
+      "bytes": 69316,
+      "sha256": "a6be8b36f5123dd582ea6078d37039dae9d3d20fc2d9b9b58c21ea14aada0e99"
+    },
+    "poses/head_tilt.jpg": {
+      "bytes": 158639,
+      "sha256": "4a33b6de252ab1df5bbe9bbd7613c4d19ebdfaad45c79db20987c471d3afcab1"
+    },
+    "poses/head_tilt.mp3": {
+      "bytes": 59285,
+      "sha256": "de1c55560915d91d062582e95d3f3db9f4c1e1c0e0bec7ed4a7146d1759a0c60"
+    },
+    "poses/look_away.jpg": {
+      "bytes": 150032,
+      "sha256": "94a8a53f5b1daa62816eaa6447efa9e3fb0e7d8f4ccda6caf6834abfeab02072"
+    },
+    "poses/look_away.mp3": {
+      "bytes": 60539,
+      "sha256": "d191bc41712052ce1f79b6de174f73bf413fe7e0775d038928d9e4aa81377f2d"
+    }
+  }
+}

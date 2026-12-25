@@ -1,0 +1,31 @@
+name: Check shoots
+
+# Blocks a bad package or list before it can be published. A phone skips a week it cannot use
+# and falls back to an earlier one, so a failing check here means "do not merge".
+on:
+  pull_request:
+    paths: ["shoots.json", "shoots/**", "staging/**", "schema/**", ".github/workflows/**"]
+  push:
+    branches: [main]
+    paths: ["shoots.json", "shoots/**", "staging/**", "schema/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - name: Checker tests
+        run: python schema/test_validate.py
+      - name: Rollback tests
+        run: python schema/test_rollback.py
+      - name: Packages and lists
+        run: python schema/validate.py --since origin/main
