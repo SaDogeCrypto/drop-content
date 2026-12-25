@@ -20,6 +20,8 @@ jobs:
       - run: pip install jsonschema
       - name: Validator tests
         run: python schema/test_validate_feed.py
+      - name: Rollback tests
+        run: python schema/test_rollback.py
       - name: Live feed
         run: python schema/validate_feed.py weekly-drop-feed.json
       - name: Staged feeds

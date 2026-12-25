@@ -56,6 +56,22 @@ Both go at the top level of `weekly-drop-feed.json`. The app picks them up the n
 - `minAppVersion` locks older versions behind an update screen. Only set it once that version is live in the App Store, or people have nothing to update to.
 - To undo either one, remove it.
 
+## Roll back to last week
+
+If this week's drop is bad, one command brings back the one before it:
+
+```
+python schema/rollback.py --pr
+```
+
+It opens a pull request. **Merging it publishes the rollback.** Run it from an up-to-date `main`; it needs `pip install jsonschema` and the `gh` command line tool.
+
+- Last week's drop returns under a new id and runs until the bad one would have ended.
+- The bad drop is added to `killDropIDs`, so phones stop showing their saved copy too. To use it again once fixed, give it a new id.
+- Upcoming drops and `minAppVersion` are left alone.
+- Leave out `--pr` to try it on your copy only. Add `--to ID` to pick an older drop.
+- Nothing changes if the older drop no longer passes the validator, for example because its pose images were deleted from `shots/`.
+
 ## Update the shot and template lists
 
 `schema/builtin-shots.json` and `schema/outputs.json` mirror `AtomicShotLibrary.swift` and `OutputTemplateLibrary.swift` in the app. Update them in the same change that adds a shot or template to the app.
