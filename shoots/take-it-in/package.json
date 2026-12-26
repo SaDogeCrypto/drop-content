@@ -1,0 +1,297 @@
+{
+ "format": 2,
+ "id": "take-it-in",
+ "name": "Take it in",
+ "tagline": "Nothing to prove today. Get comfy, look right at me and let them take it in.",
+ "caption": "No rush, I'm good right here 💛 #shootsie #selfie #mood",
+ "sound": {
+  "title": "This week's song",
+  "artist": "On TikTok",
+  "url": "https://www.tiktok.com/",
+  "search": "Shootsie",
+  "length": 60.0,
+  "beats": [
+   0.271,
+   0.871,
+   1.471,
+   2.071,
+   2.671,
+   3.271,
+   3.871,
+   4.471,
+   5.071,
+   5.671,
+   6.271,
+   6.871,
+   7.471,
+   8.071,
+   8.671,
+   9.271,
+   9.871,
+   10.471,
+   11.071,
+   11.671,
+   12.271,
+   12.871,
+   13.471,
+   14.071,
+   14.671,
+   15.271,
+   15.871,
+   16.471,
+   17.071,
+   17.671
+  ]
+ },
+ "poses": [
+  {
+   "id": "chin_on_hand",
+   "line": "Chin on hand. Get comfy.",
+   "text": "Get comfy",
+   "image": "poses/chin_on_hand.jpg",
+   "framing": "close_up",
+   "voice": "poses/chin_on_hand.m4a"
+  },
+  {
+   "id": "chin_up",
+   "line": "Chin up. Stay there.",
+   "text": "Stay there",
+   "image": "poses/chin_up.jpg",
+   "framing": "close_up",
+   "voice": "poses/chin_up.m4a"
+  },
+  {
+   "id": "side_eye",
+   "line": "Eyes to the side.",
+   "text": "Oh, hi",
+   "image": "poses/side_eye.jpg",
+   "framing": "close_up",
+   "voice": "poses/side_eye.m4a"
+  },
+  {
+   "id": "hand_behind_head",
+   "line": "Hand behind your head.",
+   "text": "So easy",
+   "image": "poses/hand_behind_head.jpg",
+   "framing": "close_up",
+   "voice": "poses/hand_behind_head.m4a"
+  },
+  {
+   "id": "slow_turn",
+   "line": "Turn to me. Slowly.",
+   "text": "No rush",
+   "image": "poses/slow_turn.jpg",
+   "framing": "close_up",
+   "clip": "poses/slow_turn.mp4",
+   "voice": "poses/slow_turn.m4a"
+  },
+  {
+   "id": "lean_in",
+   "line": "Come closer. Hold it.",
+   "text": "Take it in",
+   "image": "poses/lean_in.jpg",
+   "framing": "close_up",
+   "clip": "poses/lean_in.mp4",
+   "voice": "poses/lean_in.m4a"
+  }
+ ],
+ "style": {
+  "clicks": "none",
+  "sections": [
+   {
+    "from": 0,
+    "to": 5,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 0,
+      "pose": "chin_on_hand",
+      "show": "cutout",
+      "crop": "medium"
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   },
+   {
+    "from": 5,
+    "to": 21,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 5,
+      "pose": "chin_up",
+      "show": "cutout",
+      "crop": "medium"
+     },
+     {
+      "at": 9,
+      "pose": "side_eye",
+      "show": "cutout",
+      "crop": "close"
+     },
+     {
+      "at": 13,
+      "pose": "hand_behind_head",
+      "show": "cutout",
+      "crop": "medium"
+     },
+     {
+      "at": 16.25,
+      "pose": "slow_turn",
+      "show": "live_cutout",
+      "crop": "medium",
+      "freezeAt": 19
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   },
+   {
+    "from": 21,
+    "to": 29.5,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 21,
+      "pose": "lean_in",
+      "show": "live_cutout",
+      "crop": "close",
+      "freezeAt": 23
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   }
+  ],
+  "overlays": [],
+  "palette": [
+   "#FFD21F",
+   "#FF9BD2"
+  ]
+ },
+ "files": {
+  "poses/chin_on_hand.jpg": {
+   "bytes": 179016,
+   "sha256": "650a711ee78b0ce92e85a0b6d7e1158619d9e38b3905dd501cc96d9446cf70c8"
+  },
+  "poses/chin_up.jpg": {
+   "bytes": 180553,
+   "sha256": "f0007995b1464e5231f2af9cb53305cc2b65f3e55c93a61b6ecd5008db15f4ee"
+  },
+  "poses/side_eye.jpg": {
+   "bytes": 187220,
+   "sha256": "75dc6c93e86b5065277b32427ccd2e04d8b64432ce6559a6b2baefa5afbd9707"
+  },
+  "poses/hand_behind_head.jpg": {
+   "bytes": 145290,
+   "sha256": "7550d111073f940b992032331f41f5fb9947feb3b08f84e26116c4a90b12de67"
+  },
+  "poses/slow_turn.jpg": {
+   "bytes": 146070,
+   "sha256": "730c065b033f3c89c2a4705984175121117049b50e41efedfaf55b8296024e59"
+  },
+  "poses/slow_turn.mp4": {
+   "bytes": 485241,
+   "sha256": "aba1dbd80d6206f34fc08f3dc2d4510385e924ab8c4af0e7060f6bebfbba49ff"
+  },
+  "poses/lean_in.jpg": {
+   "bytes": 195924,
+   "sha256": "62a1183d5e48a180f9a336d10467ab6ffc0371bf719da1264d6181b32ecdb3b0"
+  },
+  "poses/lean_in.mp4": {
+   "bytes": 567152,
+   "sha256": "f589741ef349a469a35c64cb525ed10379447281a7c67d89a35122a1026a0223"
+  },
+  "poses/chin_on_hand.m4a": {
+   "bytes": 35339,
+   "sha256": "3da4eb61d5969bc712a44488eb63d92d621af795febc07996b9328fd6ceb3f64"
+  },
+  "poses/chin_up.m4a": {
+   "bytes": 28953,
+   "sha256": "440e5d6d7fd3e538e90fb52d1ae7000a65d244950742cfdb69cbd107725037b5"
+  },
+  "poses/side_eye.m4a": {
+   "bytes": 21955,
+   "sha256": "99390c1596196cc91b99804234dd708f51d46773c7e8088013aefa22505cccb1"
+  },
+  "poses/hand_behind_head.m4a": {
+   "bytes": 19362,
+   "sha256": "52728909c18ec345c7bab4bdf1a7162bdf674cedb57506ccb2e544337a709041"
+  },
+  "poses/slow_turn.m4a": {
+   "bytes": 31677,
+   "sha256": "0b680b156b69336d0ab7451fae02da4b66d28d63895c1dddd89747b7fc33c120"
+  },
+  "poses/lean_in.m4a": {
+   "bytes": 25625,
+   "sha256": "c9b6cae2cd66aa0e607c0674e1b601cb614b2ca3293866e310212ebb465f4df7"
+  }
+ }
+}

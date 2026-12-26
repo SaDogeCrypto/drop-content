@@ -1,0 +1,347 @@
+{
+ "format": 2,
+ "id": "one-song",
+ "name": "One song",
+ "tagline": "You're only staying for one song. Shame it's this one.",
+ "caption": "Said I'd stay for one song. It was a long one. 🍊 #shootsie #brunch #onemoresong",
+ "sound": {
+  "title": "This week's song",
+  "artist": "On TikTok",
+  "url": "https://www.tiktok.com/",
+  "search": "Shootsie",
+  "length": 29.095,
+  "beats": [
+   0.456,
+   0.91,
+   1.365,
+   1.82,
+   2.275,
+   2.729,
+   3.184,
+   3.639,
+   4.093,
+   4.548,
+   5.003,
+   5.457,
+   5.912,
+   6.367,
+   6.822,
+   7.276,
+   7.731,
+   8.186,
+   8.64,
+   9.095,
+   9.55,
+   10.004,
+   10.459,
+   10.914,
+   11.368,
+   11.823,
+   12.278,
+   12.733,
+   13.187,
+   13.642,
+   14.097,
+   14.551
+  ]
+ },
+ "poses": [
+  {
+   "id": "check_time",
+   "line": "Check the time. Politely.",
+   "text": "Can't stay",
+   "image": "poses/check_time.jpg",
+   "framing": "close_up",
+   "voice": "poses/check_time.m4a"
+  },
+  {
+   "id": "head_nod",
+   "line": "Nod along. Barely.",
+   "text": "Not bad",
+   "image": "poses/head_nod.jpg",
+   "framing": "close_up",
+   "clip": "poses/head_nod.mp4",
+   "voice": "poses/head_nod.m4a"
+  },
+  {
+   "id": "finger_snap",
+   "line": "Snap. Keep it casual.",
+   "text": "Still leaving",
+   "image": "poses/finger_snap.jpg",
+   "framing": "close_up",
+   "clip": "poses/finger_snap.mp4",
+   "voice": "poses/finger_snap.m4a"
+  },
+  {
+   "id": "one_more",
+   "line": "One finger. One more.",
+   "text": "Fine, one",
+   "image": "poses/one_more.jpg",
+   "framing": "close_up",
+   "voice": "poses/one_more.m4a"
+  },
+  {
+   "id": "shoulder_groove",
+   "line": "Now let the shoulders in.",
+   "text": "Oh, this one",
+   "image": "poses/shoulder_groove.jpg",
+   "framing": "close_up",
+   "clip": "poses/shoulder_groove.mp4",
+   "voice": "poses/shoulder_groove.m4a"
+  },
+  {
+   "id": "laugh",
+   "line": "Laugh. You're staying.",
+   "text": "What time?",
+   "image": "poses/laugh.jpg",
+   "framing": "close_up",
+   "voice": "poses/laugh.m4a"
+  },
+  {
+   "id": "hands_up",
+   "line": "Hands up. Sway!",
+   "text": "Staying",
+   "image": "poses/hands_up.jpg",
+   "framing": "close_up",
+   "clip": "poses/hands_up.mp4",
+   "voice": "poses/hands_up.m4a"
+  }
+ ],
+ "style": {
+  "clicks": "none",
+  "sections": [
+   {
+    "from": 0,
+    "to": 24,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "#FFF4E8"
+    },
+    "layout": {
+     "type": "grid",
+     "columns": 2,
+     "rows": 3,
+     "gap": "none"
+    },
+    "cues": [
+     {
+      "at": 0,
+      "pose": "check_time",
+      "show": "photo",
+      "crop": "wide",
+      "box": 2
+     },
+     {
+      "at": 0,
+      "pose": "check_time",
+      "show": "photo",
+      "crop": "wide",
+      "box": 3
+     },
+     {
+      "at": 0,
+      "pose": "check_time",
+      "show": "photo",
+      "crop": "wide",
+      "box": 4
+     },
+     {
+      "at": 0,
+      "pose": "check_time",
+      "show": "photo",
+      "crop": "wide",
+      "box": 5
+     },
+     {
+      "at": 0,
+      "pose": "check_time",
+      "show": "photo",
+      "crop": "wide",
+      "box": 6
+     },
+     {
+      "at": 0,
+      "pose": "check_time",
+      "show": "photo",
+      "crop": "wide",
+      "box": 1
+     },
+     {
+      "at": 4,
+      "pose": "head_nod",
+      "show": "clip",
+      "crop": "medium",
+      "box": 2,
+      "freezeAt": 8
+     },
+     {
+      "at": 8,
+      "pose": "finger_snap",
+      "show": "clip",
+      "crop": "medium",
+      "box": 3,
+      "freezeAt": 12
+     },
+     {
+      "at": 12,
+      "pose": "one_more",
+      "show": "photo",
+      "crop": "medium",
+      "box": 4
+     },
+     {
+      "at": 16,
+      "pose": "shoulder_groove",
+      "show": "clip",
+      "crop": "medium",
+      "box": 5,
+      "freezeAt": 20
+     },
+     {
+      "at": 20,
+      "pose": "laugh",
+      "show": "clip",
+      "crop": "medium",
+      "box": 6,
+      "freezeAt": 22
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   },
+   {
+    "from": 24,
+    "to": 32,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 24,
+      "pose": "hands_up",
+      "show": "live_cutout",
+      "crop": "wide",
+      "freezeAt": 28
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   }
+  ],
+  "overlays": [],
+  "palette": [
+   "#FF8A1F",
+   "#FFD84D"
+  ]
+ },
+ "files": {
+  "poses/check_time.jpg": {
+   "bytes": 168443,
+   "sha256": "7615b8d1fe642302cc94361ed277893dc2bf6d014c0e60d1dacd98ae4dd22c54"
+  },
+  "poses/head_nod.jpg": {
+   "bytes": 192926,
+   "sha256": "55b18f3800fd4d1fee751c96d26d60e1f98fd3c94a3b3c384055d383126e5c2a"
+  },
+  "poses/head_nod.mp4": {
+   "bytes": 496336,
+   "sha256": "3cef56957de7bad33703ea5d4772cc3987c762134b3243dfa757d9b7e78fc5f1"
+  },
+  "poses/finger_snap.jpg": {
+   "bytes": 152388,
+   "sha256": "55039a44048e7b0bdb37a223f1249aad8a7729f859a756e1e87e8b17c70de69a"
+  },
+  "poses/finger_snap.mp4": {
+   "bytes": 446083,
+   "sha256": "23477c2b0fec355dfcccdda9f25ee587e59beffcc820f1447ca9d4a7ff7f73d8"
+  },
+  "poses/one_more.jpg": {
+   "bytes": 183955,
+   "sha256": "2e9bc97e4567edc4c8101e14f4a180026f45de0c7c9144224faac138bf9fe3f9"
+  },
+  "poses/shoulder_groove.jpg": {
+   "bytes": 180958,
+   "sha256": "d0a25c2de61e441d0b22eb377d4732dd08a02129472e2f81ed83fb2ac9a08780"
+  },
+  "poses/shoulder_groove.mp4": {
+   "bytes": 621136,
+   "sha256": "e189e3b4e550cc4a2822066930ffc8000eb7136c9ad4dda047fd6a3afa348276"
+  },
+  "poses/laugh.jpg": {
+   "bytes": 192271,
+   "sha256": "843ef1304ab94336a971dbd34018d074d34ec720f5e1982e003a7ce2315090d6"
+  },
+  "poses/hands_up.jpg": {
+   "bytes": 142385,
+   "sha256": "c302251628c44cb2d704e57e1246a0ab43cf8212a61cfc6653f7a10d5a564d14"
+  },
+  "poses/hands_up.mp4": {
+   "bytes": 514187,
+   "sha256": "607b1e827089c9e5b02d0a78ffa4bf01a6b6c92ae960de627dfeb22a73677015"
+  },
+  "poses/check_time.m4a": {
+   "bytes": 23525,
+   "sha256": "ffedf1daac7946729bdc33a0f11fb76aafa67be089c170d5de28172c74f8d729"
+  },
+  "poses/head_nod.m4a": {
+   "bytes": 27795,
+   "sha256": "107a0faf9b1eebf36ceb88b8308c778a520ecc2d3702728fcf028257deed6bab"
+  },
+  "poses/finger_snap.m4a": {
+   "bytes": 27002,
+   "sha256": "de72651300323806a1616814742d0c32585af039cde113ca27ebdda1c448766f"
+  },
+  "poses/one_more.m4a": {
+   "bytes": 34204,
+   "sha256": "a2f9408abf227b129ed905570a815df3567ddc5f03e2799a34990087f5b5aed7"
+  },
+  "poses/shoulder_groove.m4a": {
+   "bytes": 28561,
+   "sha256": "1aaa5343981d53bb676d587dab09b62f0ab4c696fbedbbae8a5a1243eac315dd"
+  },
+  "poses/laugh.m4a": {
+   "bytes": 43056,
+   "sha256": "4a47d9149888bae837d8135615647f149f8fc941dd8c3b0c1661d6beee7c6620"
+  },
+  "poses/hands_up.m4a": {
+   "bytes": 21379,
+   "sha256": "a740d4b40b1d336d4a386338316fb6e0e112e5c198c2acc9212302fc95114c41"
+  }
+ }
+}

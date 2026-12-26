@@ -1,0 +1,311 @@
+{
+ "format": 2,
+ "id": "chair-dancing",
+ "name": "Chair dancing",
+ "tagline": "Start with a snap. See how big you can go without getting up.",
+ "caption": "Good thing I got a seat. #chairdancing #shootsie",
+ "sound": {
+  "title": "This week's song",
+  "artist": "On TikTok",
+  "url": "https://www.tiktok.com/",
+  "search": "Shootsie",
+  "length": 15.139,
+  "beats": [
+   0.652,
+   1.264,
+   1.876,
+   2.488,
+   3.101,
+   3.713,
+   4.325,
+   4.937,
+   5.549,
+   6.162,
+   6.774,
+   7.386,
+   7.998,
+   8.611,
+   9.223,
+   9.835,
+   10.447,
+   11.059,
+   11.672,
+   12.284,
+   12.896,
+   13.508,
+   14.121
+  ]
+ },
+ "poses": [
+  {
+   "id": "head_tilt",
+   "line": "Tilt your head.",
+   "text": "Head tilt",
+   "image": "poses/head_tilt.jpg",
+   "framing": "close_up",
+   "voice": "poses/head_tilt.m4a"
+  },
+  {
+   "id": "finger_snap",
+   "line": "Snap those fingers.",
+   "text": "Finger snap",
+   "image": "poses/finger_snap.jpg",
+   "framing": "close_up",
+   "clip": "poses/finger_snap.mp4",
+   "voice": "poses/finger_snap.m4a"
+  },
+  {
+   "id": "one_brow",
+   "line": "One eyebrow. Really?",
+   "text": "One eyebrow",
+   "image": "poses/one_brow.jpg",
+   "framing": "close_up",
+   "voice": "poses/one_brow.m4a"
+  },
+  {
+   "id": "shoulder_groove",
+   "line": "Get those shoulders going.",
+   "text": "Shoulders",
+   "image": "poses/shoulder_groove.jpg",
+   "framing": "close_up",
+   "clip": "poses/shoulder_groove.mp4",
+   "voice": "poses/shoulder_groove.m4a"
+  },
+  {
+   "id": "laugh",
+   "line": "Give me a laugh.",
+   "text": "Laugh",
+   "image": "poses/laugh.jpg",
+   "framing": "close_up",
+   "voice": "poses/laugh.m4a"
+  },
+  {
+   "id": "hands_up",
+   "line": "Arms up and sway.",
+   "text": "Arms up",
+   "image": "poses/hands_up.jpg",
+   "framing": "close_up",
+   "clip": "poses/hands_up.mp4",
+   "voice": "poses/hands_up.m4a"
+  }
+ ],
+ "style": {
+  "clicks": "none",
+  "sections": [
+   {
+    "from": 0,
+    "to": 18,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "#181818"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 0,
+      "pose": "finger_snap",
+      "show": "clip",
+      "crop": "medium",
+      "freezeAt": 2
+     },
+     {
+      "at": 3,
+      "pose": "head_tilt",
+      "show": "clip",
+      "crop": "medium",
+      "freezeAt": 4
+     },
+     {
+      "at": 5,
+      "pose": "one_brow",
+      "show": "clip",
+      "crop": "close",
+      "freezeAt": 6
+     },
+     {
+      "at": 8,
+      "pose": "shoulder_groove",
+      "show": "clip",
+      "crop": "wide",
+      "freezeAt": 10
+     },
+     {
+      "at": 11,
+      "pose": "shoulder_groove",
+      "show": "clip",
+      "crop": "close",
+      "freezeAt": 12
+     },
+     {
+      "at": 13,
+      "pose": "laugh",
+      "show": "clip",
+      "crop": "medium",
+      "freezeAt": 16
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "bw",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": [
+     {
+      "at": 2,
+      "type": "flash",
+      "intensity": "medium",
+      "color": "#FFFFFF"
+     },
+     {
+      "at": 4,
+      "type": "flash",
+      "intensity": "medium",
+      "color": "#FFFFFF"
+     },
+     {
+      "at": 6,
+      "type": "flash",
+      "intensity": "medium",
+      "color": "#FFFFFF"
+     },
+     {
+      "at": 10,
+      "type": "flash",
+      "intensity": "medium",
+      "color": "#FFFFFF"
+     },
+     {
+      "at": 12,
+      "type": "flash",
+      "intensity": "medium",
+      "color": "#FFFFFF"
+     },
+     {
+      "at": 16,
+      "type": "flash",
+      "intensity": "medium",
+      "color": "#FFFFFF"
+     }
+    ]
+   },
+   {
+    "from": 18,
+    "to": 23,
+    "opens": "keep",
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 18,
+      "pose": "hands_up",
+      "show": "clip",
+      "crop": "wide",
+      "freezeAt": 21
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": [
+     {
+      "at": 21,
+      "type": "flash",
+      "intensity": "medium",
+      "color": "#FFFFFF"
+     }
+    ]
+   }
+  ],
+  "overlays": []
+ },
+ "files": {
+  "poses/head_tilt.jpg": {
+   "bytes": 177406,
+   "sha256": "354f3842e12d7cfedae0e4ed5490122c8d5f740d8aa9c3e2922124edcb7fe863"
+  },
+  "poses/finger_snap.jpg": {
+   "bytes": 152388,
+   "sha256": "55039a44048e7b0bdb37a223f1249aad8a7729f859a756e1e87e8b17c70de69a"
+  },
+  "poses/finger_snap.mp4": {
+   "bytes": 446083,
+   "sha256": "23477c2b0fec355dfcccdda9f25ee587e59beffcc820f1447ca9d4a7ff7f73d8"
+  },
+  "poses/one_brow.jpg": {
+   "bytes": 192883,
+   "sha256": "31a99408c839052d493cac7fb1d5e137c2d9fae44c2d750a43ff4259457fa67c"
+  },
+  "poses/shoulder_groove.jpg": {
+   "bytes": 180958,
+   "sha256": "d0a25c2de61e441d0b22eb377d4732dd08a02129472e2f81ed83fb2ac9a08780"
+  },
+  "poses/shoulder_groove.mp4": {
+   "bytes": 621136,
+   "sha256": "e189e3b4e550cc4a2822066930ffc8000eb7136c9ad4dda047fd6a3afa348276"
+  },
+  "poses/laugh.jpg": {
+   "bytes": 192271,
+   "sha256": "843ef1304ab94336a971dbd34018d074d34ec720f5e1982e003a7ce2315090d6"
+  },
+  "poses/hands_up.jpg": {
+   "bytes": 142385,
+   "sha256": "c302251628c44cb2d704e57e1246a0ab43cf8212a61cfc6653f7a10d5a564d14"
+  },
+  "poses/hands_up.mp4": {
+   "bytes": 514187,
+   "sha256": "607b1e827089c9e5b02d0a78ffa4bf01a6b6c92ae960de627dfeb22a73677015"
+  },
+  "poses/head_tilt.m4a": {
+   "bytes": 12163,
+   "sha256": "b9eb8fce20eefe258e30299bc20a186c125adfabf6e385bbba08da996994f7ce"
+  },
+  "poses/finger_snap.m4a": {
+   "bytes": 19872,
+   "sha256": "3288a4f4e9f89b23b7ae944e21dbac424fc52860408c2c8bc95ee92e748e66e5"
+  },
+  "poses/one_brow.m4a": {
+   "bytes": 38711,
+   "sha256": "4b6b64a9907f89d23f6ab4a165a7b41010fece1185cb3c3154ada05abdcfa234"
+  },
+  "poses/shoulder_groove.m4a": {
+   "bytes": 25808,
+   "sha256": "efdc886c60085c02d86a1ee1ec282cdbd67dfe71ffa270c80c9285ba12110356"
+  },
+  "poses/laugh.m4a": {
+   "bytes": 28915,
+   "sha256": "7ce240abf7711140e3918b50635d19eb20ea74a80560a0b64bb6ec119fb79043"
+  },
+  "poses/hands_up.m4a": {
+   "bytes": 38354,
+   "sha256": "2cc4df4111f6f3a34e67f462b133761e26b5dbb7f8daecec14e99736fed6f064"
+  }
+ }
+}
