@@ -1,10 +1,10 @@
 {
   "format": 2,
-  "updatedAt": "2026-12-26T23:27:45Z",
-  "blocked": [],
-  "spares": [
-    "one-song"
+  "updatedAt": "2026-12-26T23:36:15Z",
+  "blocked": [
+    "the-good-side"
   ],
+  "spares": [],
   "schedule": {
     "timeZone": "America/New_York",
     "time": "19:00",
@@ -37,23 +37,23 @@
       "needsApp": "1.1"
     },
     {
-      "id": "the-good-side",
-      "name": "The good side",
-      "tagline": "Give me one side, then the other. Save the whole portrait for last.",
+      "id": "one-song",
+      "name": "One song",
+      "tagline": "You're only staying for one song. Shame it's this one.",
       "startsAt": "2026-12-25T00:00:00Z",
       "endsAt": "2027-01-12T00:00:00Z",
-      "package": "https://sadogecrypto.github.io/drop-content/shoots/the-good-side/package.json",
-      "sha256": "61e8f5132f214e484eb122865ed6b8db41c9b32a0ec6fe85146753509cd70e5b",
+      "package": "https://sadogecrypto.github.io/drop-content/shoots/one-song/package.json",
+      "sha256": "04951c7219807f93d39c2fc3b4127d7e71ec3696f44f627d92e4cf30814de738",
       "samples": {
         "main": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/the-good-side/main.mp4",
-          "sha256": "fd9ba9c94dab7689ac05c9a6bff6b4dffa350cecaf868536cee64c987f92ab68",
-          "bytes": 972035
+          "url": "https://sadogecrypto.github.io/drop-content/samples/one-song/main.mp4",
+          "sha256": "e0720a12d9aba31a6750e7771d3001a6d9008ef90fa39a156aa0df1c5749b761",
+          "bytes": 1050519
         },
         "backup": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/the-good-side/backup.mp4",
-          "sha256": "af1704cd2a05ad75fa2eff8b2e06d1fd288e61eaf14d5951b75bc8f196c1e200",
-          "bytes": 971732
+          "url": "https://sadogecrypto.github.io/drop-content/samples/one-song/backup.mp4",
+          "sha256": "29e34aa27fc4e7fd03ab428f001e08ccbe2dbd05b7e54c5ffb4459cd62465249",
+          "bytes": 1052361
         }
       },
       "needsApp": "1.1"
