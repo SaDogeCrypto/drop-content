@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for validate.py. Run: python schema/test_validate.py"""
-import contextlib, io, json, os, shutil, subprocess, tempfile, unittest
+import contextlib, hashlib, io, json, os, shutil, subprocess, tempfile, unittest
 
 import fixtures as fx
 import validate as v
@@ -38,6 +38,19 @@ class Packages(Base):
                 self.assertIn(want, self.errors(after=after))
                 shutil.rmtree(os.path.join(self.root, "shoots"))
 
+    def test_clips(self):
+        def clip(data, name="poses/a.mp4", size=None):
+            def edit(p):
+                p["poses"][0]["clip"] = name
+                p["files"][name] = {"bytes": size or len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            return self.errors(edit, lambda d: fx.write(os.path.join(d, name), data))
+        mp4 = b"\0\0\0\x18ftypisom" + b"moving"
+        for want, args in (("", (mp4,)), ("not really a mp4", (b"moving pictures",)), ("hidden details", (mp4 + b"\xa9xyz+51.5-0.1/",)),
+                           ("clip must be an mp4", (fx.JPG, "poses/z.jpg")), ("over 3 MB", (mp4, "poses/a.mp4", 3_000_001))):
+            with self.subTest(want):
+                self.assertEqual(clip(*args), "") if not want else self.assertIn(want, clip(*args))
+                shutil.rmtree(os.path.join(self.root, "shoots"))
+
     def test_recipe(self):
         cases = [("sparkle", lambda p: p["style"].update(sparkle=True)),
                  ("the folder is", lambda p: p.update(id="w2")),
@@ -51,44 +64,93 @@ class Packages(Base):
         self.assertTrue(self.errors(after=lambda d: fx.write(os.path.join(d, "package.json"), b"[]")))
 
 
+class Samples(Base):
+    def test_samples(self):
+        folder = os.path.join(self.root, "samples", "w1")
+        fx.add_package(self.root, "w1")
+        self.assertEqual(v.check_samples(folder), ([], []))
+        sound = fx.MP4 + b"hdlr" + b"\0" * 8 + b"soun"
+        for want, name, data in (("has sound", "main.mp4", sound), ("not really", "main.mp4", b"nope"), ("over 5 MB", "main.mp4", fx.MP4 + b"0" * 5_000_000),
+                                 ("hidden details", "backup.mp4", fx.MP4 + b"\xa9too"), ("does not belong", "notes.txt", b"x")):
+            with self.subTest(want):
+                fx.add_package(self.root, "w1")
+                fx.write(os.path.join(folder, name), data)
+                self.assertIn(want, "\n".join(v.check_samples(folder)[0]))
+                os.remove(os.path.join(folder, name))
+        fx.add_package(self.root, "w1")
+        os.rename(os.path.join(folder, "main.mp4"), os.path.join(folder, "backup.mp4"))
+        self.assertIn("main.mp4 is missing", v.check_samples(folder)[0])
+
+
 class Lists(Base):
+    # Mondays and Thursdays, 7 pm in New York, which is midnight in UTC during winter.
+    STARTS = ["2026-12-29", "2027-01-01", "2027-01-05", "2027-01-08", "2027-01-12", "2027-01-15", "2027-01-19", "2027-01-22", "2027-01-26", "2027-01-29", "2027-02-02", "2027-02-05"]
+
     def setUp(self):
         super().setUp()
-        for i in ("w1", "w2"):
-            fx.add_package(self.root, i)
-        self.w1 = fx.entry(self.root, "w1", "2027-01-04", "2027-01-11")
-        self.w2 = fx.entry(self.root, "w2", "2027-01-11", "2027-01-18")
+        for i in range(1, 9):
+            fx.add_package(self.root, "w%d" % i)
+        self.all = [fx.entry(self.root, "w%d" % (i + 1), self.STARTS[i], self.STARTS[i + 5]) for i in range(7)]
+        self.w1, self.w2 = self.all[:2]
 
     def run_list(self, *shoots, **extra):
-        errors, warns = v.check_list(json.dumps(fx.listing(*shoots, **extra)), NOW, self.root)
+        errors, warns = v.check_list(json.dumps(fx.listing(*shoots, **{"spares": ["w8"], **extra})), NOW, self.root)
         return "\n".join(errors), "\n".join(warns)
 
-    def test_good(self):
-        self.assertEqual(self.run_list(self.w1, self.w2), ("", ""))
+    def test_five_at_once(self):
+        self.assertEqual(self.run_list(*self.all), ("", ""))
 
-    def test_the_same_shoot_can_run_twice(self):
-        self.assertEqual(self.run_list(self.w1, dict(self.w1, startsAt=self.w2["startsAt"], endsAt=self.w2["endsAt"])), ("", ""))
+    def test_the_same_shoot_can_come_back(self):
+        again = dict(self.w1, startsAt="2027-02-05T00:00:00Z", endsAt="2027-02-23T00:00:00Z")
+        self.assertEqual(self.run_list(*self.all, again)[0], "")
+        self.assertIn("listed twice", self.run_list(self.w1, dict(self.w1, startsAt="2027-01-05T00:00:00Z"))[0])
 
     def test_errors(self):
-        cases = [("overlaps", [self.w1, dict(self.w2, startsAt="2027-01-10T00:00:00Z")]),
-                 ("ends before", [dict(self.w2, endsAt="2027-01-01T00:00:00Z")]),
-                 ("must look like", [dict(self.w2, startsAt="2027-01-11T00:00:00.5Z")]),
-                 ("month", [dict(self.w2, endsAt="2027-13-01T00:00:00Z")]),
-                 ("package must be", [dict(self.w2, package="https://example.com/package.json")]),
-                 ("sha256 must be", [dict(self.w2, sha256="0" * 64)]),
-                 ("there is no shoots/", [fx.entry(self.root, "w9", "2027-01-11", "2027-01-18")]),
-                 ("'needsApp' is a required", [{k: x for k, x in self.w2.items() if k != "needsApp"}])]
-        for want, shoots in cases:
+        x = self.w2
+        cases = [("ends before", [dict(x, endsAt="2026-01-01T00:00:00Z")], {}),
+                 ("must look like", [dict(x, startsAt="2027-01-01T00:00:00.5Z")], {}),
+                 ("month", [dict(x, endsAt="2027-13-01T00:00:00Z")], {}),
+                 ("package must be", [dict(x, package="https://example.com/package.json")], {}),
+                 ("sha256 must be", [dict(x, sha256="0" * 64)], {}),
+                 ('name must be "W2"', [dict(x, name="Other")], {}),
+                 ("tagline must be left out", [dict(x, tagline="Hi")], {}),
+                 ("samples must be", [dict(x, samples={"main": dict(x["samples"]["main"], bytes=3)})], {}),
+                 ("there is no shoots/", [fx.entry(self.root, "w9", "2027-01-12", "2027-01-29")], {}),
+                 ("'needsApp' is a required", [{k: y for k, y in x.items() if k != "needsApp"}], {}),
+                 ("no time zone", [x], {"schedule": dict(fx.SCHEDULE, timeZone="Mars/Base")}),
+                 ("w9 needs a package", [x], {"spares": ["w9"]}),
+                 ("w8 is blocked", [x], {"blocked": ["w8"]})]
+        for want, shoots, extra in cases:
             with self.subTest(want):
-                self.assertIn(want, self.run_list(*shoots)[0])
+                self.assertIn(want, self.run_list(*shoots, **extra)[0])
+        os.remove(os.path.join(self.root, "samples", "w2", "main.mp4"))
+        self.assertIn("there is no samples/w2/main.mp4", self.run_list(x)[0])
         self.assertIn("Expecting", v.check_list("{not json", NOW, self.root)[0][0])
 
     def test_warnings(self):
-        later = fx.entry(self.root, "w1", "2027-01-20", "2027-01-27")
-        self.assertIn("no shoot from 2027-01-18 00:00 to 2027-01-20", self.run_list(self.w2, later)[1])
-        self.assertIn("no shoot from 2027-01-13", self.run_list(later)[1])
-        self.assertIn("every shoot has ended", self.run_list(self.w1)[1])
-        self.assertIn("w2 is blocked", self.run_list(self.w2, blocked=["w2"])[1])
+        a = self.all
+        cases = [("only 4 of 5 shoots from 2027-01-13", a[1:], {}),
+                 ("only 4 of 5 shoots from 2027-01-15", a[:5] + a[6:], {}),
+                 ("only 1 of the next 2", a[:6], {}),
+                 ("only 0 of the next 2", a[:5], {}),
+                 ("every shoot has ended", [dict(a[0], endsAt="2027-01-02T00:00:00Z")], {}),
+                 ("no shoot from 2027-01-13", a[5:], {}),
+                 ("w5 is blocked, so there is one shoot less", a, {"blocked": ["w5"]}),
+                 ("w6 and w7 start together", a[:6] + [dict(a[6], startsAt=a[5]["startsAt"])], {}),
+                 ("w7 starts on wed at 19:00", a[:6] + [dict(a[6], startsAt="2027-01-21T00:00:00Z")], {}),
+                 ("w7 is a spare holding a place", a, {"spares": ["w7", "w8"]}),
+                 ("no spare shoot left", a, {"spares": ["w7"]})]
+        for want, shoots, extra in cases:
+            with self.subTest(want):
+                errors, warns = self.run_list(*shoots, **extra)
+                self.assertEqual(errors, "")
+                self.assertIn(want, warns)
+
+    def test_summer_time(self):
+        """In summer 7 pm in New York is 11 pm in UTC, on the same day."""
+        summer = dict(self.all[6], startsAt="2027-07-01T23:00:00Z", endsAt="2027-07-20T00:00:00Z")
+        self.assertNotIn("schedule", self.run_list(*self.all[:6], summer)[1])
+        self.assertIn("thu at 20:00", self.run_list(*self.all[:6], dict(summer, startsAt="2027-07-02T00:00:00Z"))[1])
 
 
 class Repo(Base):
@@ -124,6 +186,9 @@ class Repo(Base):
         shutil.rmtree(os.path.join(self.root, "shoots", "w1"))
         git("commit", "-qam", "four")
         self.assertEqual(self.main("--since", "base")[0], 0)
+        fx.write(os.path.join(self.root, "samples", "w1", "main.mp4"), fx.MP4 + b"new")
+        git("commit", "-qam", "five")
+        self.assertEqual(self.main("--since", "base")[0], 1)
 
 
 if __name__ == "__main__":

@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""rollback.py - replace the shoot that is live now with the one before it.
+"""rollback.py - take a bad shoot out of the list and put a spare in its place.
 
-  python schema/rollback.py             change shoots.json here, publish nothing
-  python schema/rollback.py --pr        also open a pull request; merging it publishes
-  python schema/rollback.py --to ID     bring back this shoot instead of the previous one
+  python schema/rollback.py                 pull the newest live shoot, here only, publish nothing
+  python schema/rollback.py ID              pull this one instead, live or still to come
+  python schema/rollback.py ID --with ID2   fill its place with this shoot instead of a spare
+  python schema/rollback.py ID --pr         also open a pull request; merging it publishes
 
-Packages never change, so the earlier shoot comes back as it was, on the bad one's dates. The
-bad shoot goes into "blocked", so phones stop showing their saved copy too. Shoots that have
-not started yet, and minAppVersion, stay as they are.
+The replacement takes over the bad shoot's dates. The bad shoot goes into "blocked", so phones
+stop offering their saved copy too. Every other shoot stays as it is. Without a spare the place
+stays empty: people still have the other shoots.
 """
 import argparse, copy, datetime, json, os, subprocess, sys
 
 import validate as v
-
-WEEK = datetime.timedelta(days=7)
 
 
 class RollbackError(Exception):
@@ -24,37 +23,32 @@ def iso(t):
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def roll_back(index, past, now, to=None):
-    """Return (new list, bad id, restored entry). `past` holds earlier versions of the list."""
-    now = now.replace(second=0, microsecond=0)
-    blocked = list(index["blocked"])
-    started = [x for x in index["shoots"] if v.ts(x["startsAt"]) <= now and x["id"] not in blocked]
-    if not started:
-        raise RollbackError("no shoot in the list has started, so there is nothing to roll back")
-    bad = max(started, key=lambda x: v.ts(x["startsAt"]))
+def roll_back(index, now, make, bad=None, use=None):
+    """Return (new list, bad id, replacement or None). `make(id, starts, ends)` builds a list entry."""
+    current = [x for x in index["shoots"] if v.ts(x["endsAt"]) > now and x["id"] not in index["blocked"]]
+    if bad:
+        runs = [x for x in current if x["id"] == bad]
+        if not runs:
+            raise RollbackError("%s is not live or coming up. Available: %s" % (bad, ", ".join(sorted({x["id"] for x in current})) or "none"))
+        pulled = min(runs, key=lambda x: v.ts(x["startsAt"]))
+    else:
+        live = [x for x in current if v.ts(x["startsAt"]) <= now]
+        if not live:
+            raise RollbackError("no shoot is live, so there is nothing to pull. Name one that is coming up")
+        pulled = max(live, key=lambda x: v.ts(x["startsAt"]))
+    bad, listed = pulled["id"], {x["id"] for x in current}
+    if use and (use in listed or use in index["blocked"]):
+        raise RollbackError("%s is already in the list" % use if use in listed else "%s is blocked" % use)
+    spares = [i for i in index.get("spares", []) if i != bad]
+    use = use or next((i for i in spares if i not in listed), None)
+    entry = make(use, pulled["startsAt"], pulled["endsAt"]) if use else None
 
-    found = {}  # id -> its latest run
-    for source in [index] + past:
-        for x in source["shoots"]:
-            if x["id"] in blocked or x["id"] == bad["id"] or v.ts(x["startsAt"]) > now:
-                continue
-            if x["id"] not in found or v.ts(x["startsAt"]) > v.ts(found[x["id"]]["startsAt"]):
-                found[x["id"]] = x
-    if to and to not in found:
-        raise RollbackError("cannot bring back %r. Available: %s" % (to, ", ".join(sorted(found)) or "none"))
-    if not found:
-        raise RollbackError("there is no earlier shoot to go back to")
-    old = found[to] if to else max(found.values(), key=lambda x: v.ts(x["startsAt"]))
-
-    keep = [x for x in index["shoots"] if x["id"] != bad["id"]]
-    entry = dict(old, startsAt=bad["startsAt"], endsAt=bad["endsAt"])
-    if v.ts(bad["endsAt"]) <= now:
-        later = [v.ts(x["startsAt"]) for x in keep if v.ts(x["startsAt"]) > now]
-        entry.update(startsAt=iso(now), endsAt=iso(min([now + WEEK] + later)))
     new = copy.deepcopy(index)
-    new.update(updatedAt=iso(now), blocked=blocked + [bad["id"]],
-               shoots=sorted(keep + [entry], key=lambda x: v.ts(x["startsAt"])))
-    return new, bad["id"], entry
+    new.update(updatedAt=iso(now), blocked=index["blocked"] + [bad],
+               shoots=sorted([x for x in new["shoots"] if x["id"] != bad] + ([entry] if entry else []), key=lambda x: v.ts(x["startsAt"])))
+    if "spares" in index:
+        new["spares"] = [i for i in spares if i != use]
+    return new, bad, entry
 
 
 def run(root, *cmd):
@@ -64,24 +58,11 @@ def run(root, *cmd):
     return r.stdout.strip()
 
 
-def read_past(root):
-    if run(root, "git", "rev-parse", "--is-shallow-repository") == "true":
-        raise RollbackError("this copy has no full history. Run: git fetch --unshallow")
-    past = []
-    for c in run(root, "git", "log", "--diff-filter=AM", "--format=%H", "--", v.LIVE).split():
-        try:
-            index = v.read_json(run(root, "git", "show", "%s:%s" % (c, v.LIVE)))
-            [(x["id"], x["package"], x["sha256"], v.ts(x["startsAt"])) for x in index["shoots"]]
-            past.append(index)
-        except (ValueError, KeyError, TypeError):
-            print("warn : skipped an earlier list that cannot be read")
-    return past
-
-
 def main(argv=None, root=v.ROOT, now=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("bad", nargs="?", metavar="ID")
+    ap.add_argument("--with", dest="use", metavar="ID2")
     ap.add_argument("--pr", action="store_true")
-    ap.add_argument("--to", metavar="ID")
     a = ap.parse_args(argv)
     now = now or datetime.datetime.now(datetime.timezone.utc)
     try:
@@ -106,29 +87,36 @@ def main(argv=None, root=v.ROOT, now=None):
             problems = [str(e)]
         if problems:
             raise RollbackError("%s cannot be read:\n  %s" % (v.LIVE, "\n  ".join(problems)))
-        new, bad, entry = roll_back(index, read_past(root), now, a.to)
-        old, text = entry["id"], json.dumps(new, indent=2, ensure_ascii=False) + "\n"
+        def make(i, starts, ends):
+            folders = [os.path.join(root, kind, i) for kind in ("shoots", "samples")]
+            missing = [os.path.relpath(f, root) for f in folders if not os.path.isdir(f)]
+            broken = ["there is no " + f for f in missing] or v.check_package(folders[0])[0] + v.check_samples(folders[1])[0]
+            if broken:
+                raise RollbackError("%s cannot be used, nothing changed:\n  %s" % (i, "\n  ".join(broken)))
+            # The replacement is for the same app versions, so an older app doesn't suddenly show it.
+            needs = next((x["needsApp"] for x in index["shoots"] if x["startsAt"] == starts), "1.0")
+            return v.entry_for(root, i, starts, ends, needs)
+        new, bad, entry = roll_back(index, now, make, a.bad, a.use)
+        text = json.dumps(new, indent=2, ensure_ascii=False) + "\n"
         errors, warns = v.check_list(text, now, root)
-        if not errors:
-            errors, _ = v.check_package(os.path.join(root, "shoots", old))
         for w in warns:
             print("warn :", w)
         if errors:
-            raise RollbackError("%s cannot be used any more, nothing changed:\n  %s" % (old, "\n  ".join(errors)))
+            raise RollbackError("the new list has problems, nothing changed:\n  %s" % "\n  ".join(errors))
         branch = "rollback-" + now.strftime("%Y%m%d%H%M")
         if a.pr:
             run(root, "git", "switch", "-q", "-c", branch)
         with open(path, "w") as f:
             f.write(text)
-        title = "Roll back %s to %s" % (bad, old)
-        print("%s, until %s" % (title, entry["endsAt"]))
+        title = "Replace %s with %s" % (bad, entry["id"]) if entry else "Pull %s" % bad
+        print("%s, until %s" % (title, entry["endsAt"]) if entry else title + ". There was no spare to take its place")
         if not a.pr:
             print("Changed %s here only. Commit and merge it to publish, or undo with: git checkout %s" % (v.LIVE, v.LIVE))
             return 0
         run(root, "git", "commit", "-q", "-m", title, "--", v.LIVE)
         run(root, "git", "push", "-q", "-u", "origin", branch)
         print(run(root, "gh", "pr", "create", "--base", "main", "--head", branch, "--title", title,
-                  "--body", "Replaces the live shoot with an earlier one and blocks the bad one. Merging publishes it."))
+                  "--body", "Takes a bad shoot out of the list and blocks it. Merging publishes this."))
         print("Not live yet. Merge the pull request to publish.")
         return 0
     except RollbackError as e:
