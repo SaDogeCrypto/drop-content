@@ -1,0 +1,253 @@
+{
+ "format": 2,
+ "id": "parting-kiss",
+ "name": "Parting kiss",
+ "tagline": "Keep them guessing about that kiss. When it comes, make it a goodbye.",
+ "caption": "Strictly a courtesy. #partingkiss #shootsie",
+ "sound": {
+  "title": "This week's song",
+  "artist": "On TikTok",
+  "url": "https://www.tiktok.com/",
+  "search": "Shootsie",
+  "length": 50.016,
+  "beats": [
+   0.362,
+   1.271,
+   2.18,
+   3.089,
+   3.999,
+   4.908,
+   5.817,
+   6.726,
+   7.635,
+   8.544,
+   9.453,
+   10.363,
+   11.272,
+   12.181,
+   13.09,
+   13.999,
+   14.908,
+   15.818,
+   16.727,
+   17.636
+  ]
+ },
+ "poses": [
+  {
+   "id": "side_eye",
+   "line": "Glance sideways. Very casual.",
+   "text": "Glance sideways",
+   "image": "poses/side_eye.jpg",
+   "framing": "close_up",
+   "voice": "poses/side_eye.m4a"
+  },
+  {
+   "id": "lean_in",
+   "line": "Lean in. Closer.",
+   "text": "Lean in",
+   "image": "poses/lean_in.jpg",
+   "framing": "close_up",
+   "clip": "poses/lean_in.mp4",
+   "voice": "poses/lean_in.m4a"
+  },
+  {
+   "id": "nope",
+   "line": "Slow shake. Nope.",
+   "text": "Shake your head",
+   "image": "poses/nope.jpg",
+   "framing": "close_up",
+   "clip": "poses/nope.mp4",
+   "voice": "poses/nope.m4a"
+  },
+  {
+   "id": "chin_up",
+   "line": "Chin up. Lovely.",
+   "text": "Chin up",
+   "image": "poses/chin_up.jpg",
+   "framing": "close_up",
+   "voice": "poses/chin_up.m4a"
+  },
+  {
+   "id": "kissy_face",
+   "line": "Pucker up. Hold it.",
+   "text": "Hold that kiss",
+   "image": "poses/kissy_face.jpg",
+   "framing": "close_up",
+   "voice": "poses/kissy_face.m4a"
+  },
+  {
+   "id": "chin_down",
+   "line": "Chin down. Eyes up.",
+   "text": "Chin down",
+   "image": "poses/chin_down.jpg",
+   "framing": "close_up",
+   "voice": "poses/chin_down.m4a"
+  },
+  {
+   "id": "blow_kiss",
+   "line": "Blow a kiss goodbye.",
+   "text": "Kiss goodbye",
+   "image": "poses/blow_kiss.jpg",
+   "framing": "close_up",
+   "clip": "poses/blow_kiss.mp4",
+   "voice": "poses/blow_kiss.m4a"
+  }
+ ],
+ "style": {
+  "clicks": "none",
+  "sections": [
+   {
+    "from": 0,
+    "to": 20,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 0,
+      "pose": "side_eye",
+      "show": "cutout",
+      "crop": "wide"
+     },
+     {
+      "at": 2,
+      "pose": "chin_up",
+      "show": "cutout",
+      "crop": "wide"
+     },
+     {
+      "at": 4,
+      "pose": "nope",
+      "show": "live_cutout",
+      "crop": "wide",
+      "freezeAt": 6
+     },
+     {
+      "at": 7.5,
+      "pose": "chin_down",
+      "show": "cutout",
+      "crop": "medium"
+     },
+     {
+      "at": 10.75,
+      "pose": "lean_in",
+      "show": "live_cutout",
+      "crop": "wide",
+      "freezeAt": 12
+     },
+     {
+      "at": 13.5,
+      "pose": "kissy_face",
+      "show": "cutout",
+      "crop": "close"
+     },
+     {
+      "at": 16,
+      "pose": "blow_kiss",
+      "show": "live_cutout",
+      "crop": "wide",
+      "freezeAt": 18
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   }
+  ],
+  "overlays": [],
+  "palette": [
+   "#9860FF",
+   "#FF79C8"
+  ]
+ },
+ "files": {
+  "poses/side_eye.jpg": {
+   "bytes": 187220,
+   "sha256": "75dc6c93e86b5065277b32427ccd2e04d8b64432ce6559a6b2baefa5afbd9707"
+  },
+  "poses/lean_in.jpg": {
+   "bytes": 195924,
+   "sha256": "62a1183d5e48a180f9a336d10467ab6ffc0371bf719da1264d6181b32ecdb3b0"
+  },
+  "poses/lean_in.mp4": {
+   "bytes": 567152,
+   "sha256": "f589741ef349a469a35c64cb525ed10379447281a7c67d89a35122a1026a0223"
+  },
+  "poses/nope.jpg": {
+   "bytes": 186142,
+   "sha256": "6ea63f63d129adb081f4f164fff4214e49fdc7e9aac2fe6d787cd7d3877858bc"
+  },
+  "poses/nope.mp4": {
+   "bytes": 489769,
+   "sha256": "a496893267826ba714b8a2de3236dd656ab7a206ab0e237a728285b799fb139f"
+  },
+  "poses/chin_up.jpg": {
+   "bytes": 180553,
+   "sha256": "f0007995b1464e5231f2af9cb53305cc2b65f3e55c93a61b6ecd5008db15f4ee"
+  },
+  "poses/kissy_face.jpg": {
+   "bytes": 201392,
+   "sha256": "c6838f68a46a07467f2765ae597f71eaba1b55fdf842aa8f0bc51c77a5497988"
+  },
+  "poses/chin_down.jpg": {
+   "bytes": 197276,
+   "sha256": "907cc3197c384d1ee6a9820f2dc76839e0cbcdc0a69e777faad930b1a94618e8"
+  },
+  "poses/blow_kiss.jpg": {
+   "bytes": 147377,
+   "sha256": "d71885f8ab0bc912e3674a7f6a749dabe2cf9c82112bf51a630ea33f80d70355"
+  },
+  "poses/blow_kiss.mp4": {
+   "bytes": 490239,
+   "sha256": "3be938504e313ffadfd1fded9ce42dd5e5f1a6f179e2b0b5301c89c42db324b6"
+  },
+  "poses/side_eye.m4a": {
+   "bytes": 31379,
+   "sha256": "3196bc4072466fb0c897bd9d632b2d293aeebb5430111ee51975f1d404996b8b"
+  },
+  "poses/lean_in.m4a": {
+   "bytes": 27260,
+   "sha256": "6eadcbb977961cefdbcb0055fd28d55947a23c19e5bf30712cce0e1a53218122"
+  },
+  "poses/nope.m4a": {
+   "bytes": 19440,
+   "sha256": "863ba4cb08f7b7aa475b36385f5cf1bcac13e2c0e01ae46ed23ce13ca265f93f"
+  },
+  "poses/chin_up.m4a": {
+   "bytes": 18802,
+   "sha256": "bdb98f566268723e74fcf1af57109aeefe21c10e27442b2e508c41c492427736"
+  },
+  "poses/kissy_face.m4a": {
+   "bytes": 22944,
+   "sha256": "53311a49101b97a1640ec41c47af0f640f5e9732fdb459847efd67bf56e9cd8f"
+  },
+  "poses/chin_down.m4a": {
+   "bytes": 29361,
+   "sha256": "160a65300c32a3b13a9ede6d8a87d412a1ea5c7de0062f5fdacba5d0bcd842c2"
+  },
+  "poses/blow_kiss.m4a": {
+   "bytes": 19301,
+   "sha256": "1c016669b4f5c0636b8bd735cbaa0faabd5f7bc264bf15529986dbbd97e9a4b3"
+  }
+ }
+}

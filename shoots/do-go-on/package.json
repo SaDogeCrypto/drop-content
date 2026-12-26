@@ -1,0 +1,354 @@
+{
+ "format": 2,
+ "id": "do-go-on",
+ "name": "Do go on",
+ "tagline": "Someone's saying nice things. Wave them off, then make sure they keep going.",
+ "caption": "Not great at taking compliments. Happy to practice. #shootsie #compliments",
+ "sound": {
+  "title": "This week's song",
+  "artist": "On TikTok",
+  "url": "https://www.tiktok.com/",
+  "search": "Shootsie",
+  "length": 48.506,
+  "beats": [
+   0.366,
+   0.862,
+   1.358,
+   1.854,
+   2.35,
+   2.846,
+   3.342,
+   3.838,
+   4.333,
+   4.829,
+   5.325,
+   5.821,
+   6.317,
+   6.813,
+   7.309,
+   7.804,
+   8.3,
+   8.796,
+   9.292,
+   9.788,
+   10.284,
+   10.78,
+   11.276,
+   11.771,
+   12.267,
+   12.763,
+   13.259,
+   13.755,
+   14.251,
+   14.747,
+   15.243,
+   15.738
+  ]
+ },
+ "poses": [
+  {
+   "id": "bashful",
+   "line": "Look down. Now up.",
+   "text": "oh, hello",
+   "image": "poses/bashful.jpg",
+   "framing": "close_up",
+   "clip": "poses/bashful.mp4",
+   "voice": "poses/bashful.m4a"
+  },
+  {
+   "id": "say_again",
+   "line": "Hand to ear. Pardon?",
+   "text": "pardon?",
+   "image": "poses/say_again.jpg",
+   "framing": "close_up",
+   "voice": "poses/say_again.m4a"
+  },
+  {
+   "id": "stop_there",
+   "line": "Palm out. Oh, stop.",
+   "text": "oh, stop",
+   "image": "poses/stop_there.jpg",
+   "framing": "close_up",
+   "voice": "poses/stop_there.m4a"
+  },
+  {
+   "id": "come_here",
+   "line": "Now beckon. Go on.",
+   "text": "go on",
+   "image": "poses/come_here.jpg",
+   "framing": "close_up",
+   "clip": "poses/come_here.mp4",
+   "voice": "poses/come_here.m4a"
+  },
+  {
+   "id": "shoulder_shrug",
+   "line": "Shrug. If you insist.",
+   "text": "if you insist",
+   "image": "poses/shoulder_shrug.jpg",
+   "framing": "close_up",
+   "voice": "poses/shoulder_shrug.m4a"
+  },
+  {
+   "id": "just_me",
+   "line": "Hand to chest. Obviously.",
+   "text": "obviously",
+   "image": "poses/just_me.jpg",
+   "framing": "close_up",
+   "voice": "poses/just_me.m4a"
+  },
+  {
+   "id": "tiny_wink",
+   "line": "Wink. Say nothing.",
+   "text": "noted",
+   "image": "poses/tiny_wink.jpg",
+   "framing": "close_up",
+   "clip": "poses/tiny_wink.mp4",
+   "voice": "poses/tiny_wink.m4a"
+  }
+ ],
+ "style": {
+  "clicks": "none",
+  "sections": [
+   {
+    "from": 0,
+    "to": 25,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "grid",
+     "columns": 1,
+     "rows": 2,
+     "gap": "none"
+    },
+    "cues": [
+     {
+      "at": 0,
+      "pose": "bashful",
+      "show": "live_cutout",
+      "crop": "wide",
+      "box": 1,
+      "freezeAt": 5
+     },
+     {
+      "at": 0,
+      "pose": "bashful",
+      "show": "cutout",
+      "crop": "wide",
+      "box": 2
+     },
+     {
+      "at": 4,
+      "pose": "say_again",
+      "show": "cutout",
+      "crop": "medium",
+      "box": 2
+     },
+     {
+      "at": 6,
+      "pose": "stop_there",
+      "show": "cutout",
+      "crop": "wide",
+      "box": 1
+     },
+     {
+      "at": 8,
+      "pose": "come_here",
+      "show": "live_cutout",
+      "crop": "medium",
+      "box": 2,
+      "freezeAt": 12
+     },
+     {
+      "at": 13,
+      "pose": "shoulder_shrug",
+      "show": "cutout",
+      "crop": "wide",
+      "box": 1
+     },
+     {
+      "at": 14.5,
+      "pose": "just_me",
+      "show": "cutout",
+      "crop": "wide",
+      "box": 2
+     },
+     {
+      "at": 16,
+      "pose": "bashful",
+      "show": "cutout",
+      "crop": "close",
+      "box": 1
+     },
+     {
+      "at": 17,
+      "pose": "say_again",
+      "show": "cutout",
+      "crop": "wide",
+      "box": 2
+     },
+     {
+      "at": 21,
+      "pose": "stop_there",
+      "show": "cutout",
+      "crop": "medium",
+      "box": 1
+     },
+     {
+      "at": 22,
+      "pose": "come_here",
+      "show": "cutout",
+      "crop": "wide",
+      "box": 2
+     },
+     {
+      "at": 23,
+      "pose": "shoulder_shrug",
+      "show": "cutout",
+      "crop": "medium",
+      "box": 1
+     },
+     {
+      "at": 24,
+      "pose": "just_me",
+      "show": "cutout",
+      "crop": "wide",
+      "box": 2
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   },
+   {
+    "from": 25,
+    "to": 32,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 25,
+      "pose": "tiny_wink",
+      "show": "live_cutout",
+      "crop": "medium",
+      "freezeAt": 28
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   }
+  ],
+  "overlays": [],
+  "palette": [
+   "#4F8BFF",
+   "#C9B2FF"
+  ]
+ },
+ "files": {
+  "poses/bashful.jpg": {
+   "bytes": 180304,
+   "sha256": "c672f40892c17cf409f99b77fb66d45b3191b58cfd7f3e1744b946d2d0946427"
+  },
+  "poses/bashful.mp4": {
+   "bytes": 584254,
+   "sha256": "3f6ab902ec9112c2091fb2058dc4e3b33b58bc5bddacf47f6e6c74ec004f46f4"
+  },
+  "poses/say_again.jpg": {
+   "bytes": 154904,
+   "sha256": "5d5befd291f7153463adc41f7169a7e28dcac4987f34f243e269116422f17045"
+  },
+  "poses/stop_there.jpg": {
+   "bytes": 135313,
+   "sha256": "4b314339da36e20d043f6abd57d52721e9f492606013649e08b64465d74b314e"
+  },
+  "poses/come_here.jpg": {
+   "bytes": 153332,
+   "sha256": "997a863879be046cfa46bcb2ebbd6bbabb02592e7eb54bf5d8dbcd94398276cb"
+  },
+  "poses/come_here.mp4": {
+   "bytes": 505100,
+   "sha256": "c5c73d6f6dd379b14847fe3d15277c383671368412f7a757175e6894fbc1332e"
+  },
+  "poses/shoulder_shrug.jpg": {
+   "bytes": 222199,
+   "sha256": "d95e6b8d3b20ed5a56c762f8e08ce5d52a469f50ee07cc48dcccf654e948f98d"
+  },
+  "poses/just_me.jpg": {
+   "bytes": 184688,
+   "sha256": "01fe4dda9471ee69372d662efa4674a741045b4d89bbb65b27a5a1faa5fae0ec"
+  },
+  "poses/tiny_wink.jpg": {
+   "bytes": 222275,
+   "sha256": "3cff70b1904419a19ae923a5fe570466190bbeb3269931666497f397aa5fd96a"
+  },
+  "poses/tiny_wink.mp4": {
+   "bytes": 525431,
+   "sha256": "5c7017e57cfd1a6f203819be9a0aef1f437bc51bac00c4fff78fbe7366b20508"
+  },
+  "poses/bashful.m4a": {
+   "bytes": 26975,
+   "sha256": "a63c5aff1c28a157ea52e775de8cb05e5375c4c812811713fa07f0630c3eb7b8"
+  },
+  "poses/say_again.m4a": {
+   "bytes": 23102,
+   "sha256": "721ba8154096690b9d7e5223724af5871a349b59ab3ab01e9a3b2065d65f394a"
+  },
+  "poses/stop_there.m4a": {
+   "bytes": 33259,
+   "sha256": "845192d9797030a191027c7aeb0e1fbdd22fa04673909405a2cf9fa031abcf33"
+  },
+  "poses/come_here.m4a": {
+   "bytes": 23567,
+   "sha256": "d2b7b143892f615a9538b5569373cc6a2ecfff916c69ee06ca3ce0921a9a2920"
+  },
+  "poses/shoulder_shrug.m4a": {
+   "bytes": 36529,
+   "sha256": "51a8973a10b82cb273108c2828da702a3913630b351bbe1a13cbd9345d67b6eb"
+  },
+  "poses/just_me.m4a": {
+   "bytes": 27675,
+   "sha256": "6c4442c62f021b047dbf6e3731f0ad7aec9684dbef08766b4d2416c9d4974aec"
+  },
+  "poses/tiny_wink.m4a": {
+   "bytes": 24013,
+   "sha256": "f8c6f3ad59f63669f930afa09f101118ac8c5605f590a0e12b4a9cfb4fda36ed"
+  }
+ }
+}

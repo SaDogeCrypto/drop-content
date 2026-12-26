@@ -1,0 +1,261 @@
+{
+ "format": 2,
+ "id": "the-good-side",
+ "name": "The good side",
+ "tagline": "Give me one side, then the other. Save the whole portrait for last.",
+ "caption": "Couldn't pick a side. #shootsie #redroom",
+ "sound": {
+  "title": "This week's song",
+  "artist": "On TikTok",
+  "url": "https://www.tiktok.com/",
+  "search": "Shootsie",
+  "length": 60.0,
+  "beats": [
+   0.818,
+   1.559,
+   2.299,
+   3.04,
+   3.78,
+   4.52,
+   5.261,
+   6.001,
+   6.742,
+   7.482,
+   8.223,
+   8.963,
+   9.704,
+   10.444,
+   11.185,
+   11.925,
+   12.665,
+   13.406,
+   14.146,
+   14.887,
+   15.627,
+   16.368,
+   17.108,
+   17.849
+  ]
+ },
+ "poses": [
+  {
+   "id": "look_up",
+   "line": "Look up and away.",
+   "text": "Look up",
+   "image": "poses/look_up.jpg",
+   "framing": "close_up",
+   "voice": "poses/look_up.m4a"
+  },
+  {
+   "id": "chin_on_hand",
+   "line": "Cheek in your palm.",
+   "text": "Cheek in hand",
+   "image": "poses/chin_on_hand.jpg",
+   "framing": "close_up",
+   "voice": "poses/chin_on_hand.m4a"
+  },
+  {
+   "id": "over_shoulder",
+   "line": "Look over your shoulder.",
+   "text": "Over your shoulder",
+   "image": "poses/over_shoulder.jpg",
+   "framing": "close_up",
+   "voice": "poses/over_shoulder.m4a"
+  },
+  {
+   "id": "hand_behind_head",
+   "line": "Hand behind your head.",
+   "text": "Hand behind head",
+   "image": "poses/hand_behind_head.jpg",
+   "framing": "close_up",
+   "voice": "poses/hand_behind_head.m4a"
+  },
+  {
+   "id": "side_sway",
+   "line": "Sway slowly, both ways.",
+   "text": "Slow sway",
+   "image": "poses/side_sway.jpg",
+   "framing": "close_up",
+   "clip": "poses/side_sway.mp4",
+   "voice": "poses/side_sway.m4a"
+  },
+  {
+   "id": "flower_hands",
+   "line": "Cup your chin. Lovely.",
+   "text": "Cup your chin",
+   "image": "poses/flower_hands.jpg",
+   "framing": "close_up",
+   "voice": "poses/flower_hands.m4a"
+  }
+ ],
+ "style": {
+  "clicks": "none",
+  "sections": [
+   {
+    "from": 0,
+    "to": 9,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 0,
+      "pose": "look_up",
+      "show": "photo",
+      "crop": "wide"
+     },
+     {
+      "at": 4,
+      "pose": "chin_on_hand",
+      "show": "photo",
+      "crop": "medium"
+     },
+     {
+      "at": 6,
+      "pose": "over_shoulder",
+      "show": "photo",
+      "crop": "medium"
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "bw",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   },
+   {
+    "from": 9,
+    "to": 24,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 9,
+      "pose": "over_shoulder",
+      "show": "cutout",
+      "crop": "medium"
+     },
+     {
+      "at": 12,
+      "pose": "hand_behind_head",
+      "show": "live_cutout",
+      "crop": "medium",
+      "freezeAt": 14
+     },
+     {
+      "at": 15.5,
+      "pose": "side_sway",
+      "show": "live_cutout",
+      "crop": "wide",
+      "freezeAt": 18
+     },
+     {
+      "at": 19.25,
+      "pose": "flower_hands",
+      "show": "cutout",
+      "crop": "wide"
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   }
+  ],
+  "overlays": [],
+  "palette": [
+   "#E3182D",
+   "#FFB3C7"
+  ]
+ },
+ "files": {
+  "poses/look_up.jpg": {
+   "bytes": 190058,
+   "sha256": "10a649a2021f67557fc9fb765e055697cbf4ad7f51985530b4bc7f44c563d5bf"
+  },
+  "poses/chin_on_hand.jpg": {
+   "bytes": 179016,
+   "sha256": "650a711ee78b0ce92e85a0b6d7e1158619d9e38b3905dd501cc96d9446cf70c8"
+  },
+  "poses/over_shoulder.jpg": {
+   "bytes": 153366,
+   "sha256": "9749a2c6644b6baaa1b0cf4f45e6752bfd5517d57d2585689faa620487722dea"
+  },
+  "poses/hand_behind_head.jpg": {
+   "bytes": 145290,
+   "sha256": "7550d111073f940b992032331f41f5fb9947feb3b08f84e26116c4a90b12de67"
+  },
+  "poses/side_sway.jpg": {
+   "bytes": 175356,
+   "sha256": "89267a963b1cd476e63aee6d566d7e29017007531f3fd06163a7bfd917e7261c"
+  },
+  "poses/side_sway.mp4": {
+   "bytes": 595777,
+   "sha256": "d9d400694da2e369c99b4739cb9ccefc6005985e5294c21a45b5099600ebd1fe"
+  },
+  "poses/flower_hands.jpg": {
+   "bytes": 157863,
+   "sha256": "1a5fa1de8d383a56dd476449c1f6816cea652ca11cd9a6993c34b38645e2f1ad"
+  },
+  "poses/look_up.m4a": {
+   "bytes": 24719,
+   "sha256": "0d3f6ebb3f9b32ab27df0b75969441a72f4a55765d52208822e389b997741b2e"
+  },
+  "poses/chin_on_hand.m4a": {
+   "bytes": 19963,
+   "sha256": "9c36e4eed520d59af9a52d991d9fcce7a3de25115beefed9edc8b897c33a45bd"
+  },
+  "poses/over_shoulder.m4a": {
+   "bytes": 18163,
+   "sha256": "bebcc952ee4517a0754747a562f755ec0db07215db4b9541324a20ad815ada0a"
+  },
+  "poses/hand_behind_head.m4a": {
+   "bytes": 19362,
+   "sha256": "52728909c18ec345c7bab4bdf1a7162bdf674cedb57506ccb2e544337a709041"
+  },
+  "poses/side_sway.m4a": {
+   "bytes": 42485,
+   "sha256": "e1d7d001ab9c33503c164cd63c03ab97e6c00376abb49b360b800bac97b1388d"
+  },
+  "poses/flower_hands.m4a": {
+   "bytes": 27632,
+   "sha256": "036807e9b9ce907870e0da0abee8908f39fb927a76b30cdf6ccb84869151d97b"
+  }
+ }
+}
