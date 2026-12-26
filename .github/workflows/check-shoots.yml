@@ -1,13 +1,13 @@
 name: Check shoots
 
-# Blocks a bad package or list before it can be published. A phone skips a week it cannot use
+# Blocks a bad package or list before it can be published. A phone skips a shoot it cannot use
 # and falls back to an earlier one, so a failing check here means "do not merge".
 on:
   pull_request:
-    paths: ["shoots.json", "shoots/**", "staging/**", "schema/**", ".github/workflows/**"]
+    paths: ["shoots.json", "shoots/**", "samples/**", "staging/**", "schema/**", ".github/workflows/**"]
   push:
     branches: [main]
-    paths: ["shoots.json", "shoots/**", "staging/**", "schema/**"]
+    paths: ["shoots.json", "shoots/**", "samples/**", "staging/**", "schema/**"]
 
 permissions:
   contents: read

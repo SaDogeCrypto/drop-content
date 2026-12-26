@@ -3,7 +3,8 @@ import copy, hashlib, json, os
 
 import validate as v
 
-JPG, MP3 = b"\xff\xd8\xff" + b"picture", b"ID3" + b"voice"
+JPG, MP3, MP4 = b"\xff\xd8\xff" + b"picture", b"ID3" + b"voice", b"\0\0\0\x18ftypmp42video"
+SCHEDULE = {"timeZone": "America/New_York", "time": "19:00", "days": ["mon", "thu"]}
 POSES = ["a", "b", "c", "d"]
 
 
@@ -37,15 +38,20 @@ def add_package(root, shoot_id, edit=None):
     for name, data in files.items():
         write(os.path.join(folder, name), data)
     write(os.path.join(folder, "package.json"), json.dumps(p).encode())
+    write(os.path.join(root, "samples", shoot_id, "main.mp4"), MP4 + shoot_id.encode())
     return folder
 
 
 def entry(root, shoot_id, start, end, **extra):
-    path = os.path.join(root, "shoots", shoot_id, "package.json")
-    sha = hashlib.sha256(v.read(path)).hexdigest() if os.path.isfile(path) else "0" * 64
-    return dict({"id": shoot_id, "startsAt": start + "T00:00:00Z", "endsAt": end + "T00:00:00Z",
-                 "package": v.address(shoot_id), "sha256": sha, "needsApp": "1.0"}, **extra)
+    """A list entry. Without a package in `root` it is only good for tests that never read one."""
+    starts, ends = start + "T00:00:00Z", end + "T00:00:00Z"
+    if os.path.isfile(os.path.join(root, "shoots", shoot_id, "package.json")):
+        return dict(v.entry_for(root, shoot_id, starts, ends), **extra)
+    sample = {"url": v.sample_address(shoot_id, "main"), "sha256": "0" * 64, "bytes": 1}
+    return dict({"id": shoot_id, "name": shoot_id.title(), "startsAt": starts, "endsAt": ends, "package": v.address(shoot_id),
+                 "sha256": "0" * 64, "samples": {"main": sample}, "needsApp": "1.0"}, **extra)
 
 
 def listing(*shoots, **extra):
-    return copy.deepcopy(dict({"format": 2, "updatedAt": "2027-01-01T00:00:00Z", "blocked": [], "shoots": list(shoots)}, **extra))
+    return copy.deepcopy(dict({"format": 2, "updatedAt": "2027-01-01T00:00:00Z", "blocked": [], "schedule": SCHEDULE,
+                               "shoots": list(shoots)}, **extra))

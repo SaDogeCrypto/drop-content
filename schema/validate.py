@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""validate.py - check every weekly package and the lists that say when they run.
+"""validate.py - check every package and sample video, and the lists that say when they run.
 
   python schema/validate.py                       everything in this repo
   python schema/validate.py --since origin/main   also refuse changes to published packages
@@ -8,7 +8,7 @@ Exit 0 = safe to publish. Exit 1 = do not publish. Warnings do not fail the run.
 The recipe rules are in check.py. This file adds what a phone needs: every file present and
 intact, and a list that points at the right packages.
 """
-import argparse, datetime, glob, hashlib, json, os, re, subprocess, sys
+import argparse, datetime, glob, hashlib, json, os, re, subprocess, sys, zoneinfo
 
 import check
 
@@ -18,18 +18,23 @@ SITE = "https://sadogecrypto.github.io/drop-content/"  # where GitHub Pages serv
 LIVE = "shoots.json"
 # The app refuses more than this (PackageStore.swift).
 MAX_RECIPE, MAX_PACKAGE = 1_000_000, 80_000_000
+MAX_SAMPLE = 5_000_000  # it plays the moment someone swipes to it
+AT_ONCE, AHEAD = 5, 2   # shoots people can choose from, and shoots listed before they start
+DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 DATE = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")  # the only form the app reads
 STARTS = {
     "jpg": lambda b: b[:3] == b"\xff\xd8\xff",
     "png": lambda b: b[:8] == b"\x89PNG\r\n\x1a\n",
     "m4a": lambda b: b[4:8] == b"ftyp",
+    "mp4": lambda b: b[4:8] == b"ftyp",
     "mp3": lambda b: b[:3] == b"ID3" or (b[:1] == b"\xff" and b[1:2] >= b"\xe0"),
 }
 
-# Editing tools hide names, account ids and places in these parts of a picture.
+# Editing tools hide names, account ids and places in these parts of a picture or video.
 HIDDEN = {
     "jpg": (b"Exif\0\0", b"http://ns.adobe.com/xap/", b"Photoshop 3.0\0"),
     "png": (b"tEXt", b"zTXt", b"iTXt", b"eXIf"),
+    "mp4": (b"\xa9xyz", b"\xa9nam", b"\xa9ART", b"\xa9too", b"\xa9mak", b"com.apple.quicktime", b"c2pa", b"http://ns.adobe.com/xap/"),
 }
 
 
@@ -59,6 +64,46 @@ def read(path):
 
 def address(shoot_id):
     return "%sshoots/%s/package.json" % (SITE, shoot_id)
+
+
+def sample_address(shoot_id, song):
+    return "%ssamples/%s/%s.mp4" % (SITE, shoot_id, song)
+
+
+def entry_for(root, shoot_id, starts, ends, needs_app="1.0"):
+    """The list entry for a package and its samples, exactly as the files are now."""
+    data = read(os.path.join(root, "shoots", shoot_id, "package.json"))
+    package, samples = read_json(data), {}
+    for song in ("main", "backup"):
+        path = os.path.join(root, "samples", shoot_id, song + ".mp4")
+        if os.path.isfile(path):
+            video = read(path)
+            samples[song] = {"url": sample_address(shoot_id, song), "sha256": hashlib.sha256(video).hexdigest(), "bytes": len(video)}
+    entry = {"id": shoot_id, "name": package["name"], "tagline": package.get("tagline"), "startsAt": starts, "endsAt": ends,
+             "package": address(shoot_id), "sha256": hashlib.sha256(data).hexdigest(), "samples": samples, "needsApp": needs_app}
+    return {k: x for k, x in entry.items() if x is not None}
+
+
+def check_samples(folder):
+    """Return (errors, warnings) for one folder in samples/."""
+    errors, names = [], sorted(os.listdir(folder))
+    for name in names:
+        path = os.path.join(folder, name)
+        if name not in ("main.mp4", "backup.mp4") or os.path.islink(path) or not os.path.isfile(path):
+            errors.append("%s does not belong here. Only main.mp4 and backup.mp4 do" % name)
+            continue
+        data = read(path)
+        if not STARTS["mp4"](data):
+            errors.append("%s is not really a mp4 file" % name)
+        if re.search(rb"hdlr.{8}soun", data, re.S):
+            errors.append("%s has sound. This repo is public, so the song can't be in it" % name)
+        if any(mark in data for mark in HIDDEN["mp4"]):
+            errors.append("%s has hidden details in it, such as who made it. Remove them first" % name)
+        if len(data) > MAX_SAMPLE:
+            errors.append("%s is over 5 MB" % name)
+    if "main.mp4" not in names:
+        errors.append("main.mp4 is missing")
+    return errors, []
 
 
 def check_package(folder):
@@ -131,45 +176,81 @@ def check_list(data, now, root):
         if x["package"] != address(x["id"]):
             errors.append("%s: package must be %s" % (x["id"], address(x["id"])))
             continue
-        path = os.path.join(root, "shoots", x["id"], "package.json")
-        if not os.path.isfile(path):
+        if not os.path.isfile(os.path.join(root, "shoots", x["id"], "package.json")):
             errors.append("%s: there is no shoots/%s" % (x["id"], x["id"]))
-        elif hashlib.sha256(read(path)).hexdigest() != x["sha256"]:
-            errors.append("%s: sha256 must be %s" % (x["id"], hashlib.sha256(read(path)).hexdigest()))
-        if x["id"] in index["blocked"] and ts(x["endsAt"]) > now:
-            warns.append("%s is blocked, so people get an earlier shoot on its dates" % x["id"])
-
-    covered = now
-    for x in shoots:
-        if ts(x["endsAt"]) <= now:
             continue
-        if ts(x["startsAt"]) > covered:
-            warns.append("no shoot from %s to %s" % (covered.strftime("%Y-%m-%d %H:%M"), x["startsAt"]))
-        covered = ts(x["endsAt"])
-    if covered == now:
-        warns.append("every shoot has ended")
-    return errors, warns
+        if not os.path.isfile(os.path.join(root, "samples", x["id"], "main.mp4")):
+            errors.append("%s: there is no samples/%s/main.mp4" % (x["id"], x["id"]))
+            continue
+        try:
+            right = entry_for(root, x["id"], x["startsAt"], x["endsAt"], x["needsApp"])
+        except (ValueError, KeyError, TypeError, AttributeError):
+            errors.append("%s: its package cannot be read" % x["id"])
+            continue
+        for k in ("sha256", "name", "tagline", "samples"):
+            if x.get(k) != right.get(k):
+                errors.append("%s: %s must be %s" % (x["id"], k, json.dumps(right[k], ensure_ascii=False) if k in right else "left out"))
+        if x["id"] in index["blocked"] and ts(x["endsAt"]) > now:
+            warns.append("%s is blocked, so there is one shoot less on its dates" % x["id"])
+    for i in index.get("spares", []):
+        if i in index["blocked"]:
+            errors.append("spares: %s is blocked" % i)
+        elif not all(os.path.isfile(os.path.join(root, p)) for p in ("shoots/%s/package.json" % i, "samples/%s/main.mp4" % i)):
+            errors.append("spares: %s needs a package and a main.mp4 sample" % i)
+    if errors:
+        return errors, warns
+    return errors, warns + timing(index, now)
+
+
+def timing(index, now):
+    """Warnings about what people will see, and when."""
+    warns, day = [], lambda t: t.strftime("%Y-%m-%d %H:%M")
+    runs = sorted((ts(x["startsAt"]), ts(x["endsAt"]), x["id"]) for x in index["shoots"] if x["id"] not in index["blocked"])
+    ahead = [r for r in runs if r[0] > now]
+    if not any(z > now for _, z, _ in runs):
+        return ["every shoot has ended"]
+    # Later than the last start the list isn't finished yet, so fewer shoots there is normal.
+    last = max([now] + [a for a, _, _ in ahead])
+    for t in sorted({now} | {t for r in runs for t in r[:2] if now < t <= last}):
+        live = sum(a <= t < z for a, z, _ in runs)
+        if live < AT_ONCE:
+            warns.append("%s from %s" % ("no shoot" if not live else "only %d of %d shoots" % (live, AT_ONCE), day(t)))
+            break
+    if len(ahead) < AHEAD:
+        warns.append("only %d of the next %d shoots are listed" % (len(ahead), AHEAD))
+    warns += ["%s and %s start together" % (x[2], y[2]) for x, y in zip(runs, runs[1:]) if x[0] == y[0] and y[1] > now]
+    plan = index["schedule"]
+    for a, _, i in ahead:
+        local = a.astimezone(zoneinfo.ZoneInfo(plan["timeZone"]))
+        if DAYS[local.weekday()] not in plan["days"] or local.strftime("%H:%M:%S") != plan["time"] + ":00":
+            warns.append("%s starts on %s at %s, which is not on the schedule" % (i, DAYS[local.weekday()], local.strftime("%H:%M")))
+    spares, listed = index.get("spares", []), {i for _, z, i in runs if z > now}
+    warns += ["%s is a spare holding a place in the list" % i for i in spares if i in listed]
+    if not set(spares) - listed:
+        warns.append("there is no spare shoot left")
+    return warns
 
 
 def changed_packages(root, since):
-    """Packages that differ from `since` and still exist. Phones may already have them."""
-    r = subprocess.run(["git", "diff", "--name-only", "--no-renames", "--diff-filter=MDT", since + "...HEAD", "--", "shoots/"],
+    """Packages and samples that differ from `since` and still exist. Phones may already have them."""
+    r = subprocess.run(["git", "diff", "--name-only", "--no-renames", "--diff-filter=MDT", since + "...HEAD", "--", "shoots/", "samples/"],
                        cwd=root, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit("ERROR: cannot compare with %s: %s" % (since, r.stderr.strip()))
-    folders = {line.split("/")[1] for line in r.stdout.splitlines()}
-    return sorted(f for f in folders if os.path.isdir(os.path.join(root, "shoots", f)))
+    folders = {"/".join(line.split("/")[:2]) for line in r.stdout.splitlines()}
+    return sorted(f for f in folders if os.path.isdir(os.path.join(root, f)))
 
 
 def validate(root, now, since=None):
     """Check the whole repo. Yields (name, errors, warnings)."""
     changed = changed_packages(root, since) if since else []
-    for folder in sorted(glob.glob(os.path.join(root, "shoots", "*"))):
-        name = os.path.basename(folder)
-        errors, warns = check_package(folder)
-        if name in changed:
-            errors.append("a published package never changes. Give the new version a new id")
-        yield "shoots/" + name, errors, warns
+    for kind, look in (("shoots", check_package), ("samples", check_samples)):
+        for folder in sorted(p for p in glob.glob(os.path.join(root, kind, "*")) if os.path.isdir(p)):
+            name = "%s/%s" % (kind, os.path.basename(folder))
+            errors, warns = look(folder)
+            if name in changed:
+                errors.append("what is published never changes. Give the new version a new id")
+            yield name, errors, warns
     lists = [LIVE] + sorted(os.path.relpath(p, root) for p in glob.glob(os.path.join(root, "staging", "*.json")))
     for name in lists:
         path = os.path.join(root, name)
