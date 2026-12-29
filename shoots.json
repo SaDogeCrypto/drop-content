@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updatedAt": "2026-12-26T23:36:15Z",
+  "updatedAt": "2026-12-29T05:10:36Z",
   "blocked": [
     "the-good-side"
   ],
@@ -81,28 +81,6 @@
       "needsApp": "1.1"
     },
     {
-      "id": "do-go-on",
-      "name": "Do go on",
-      "tagline": "Someone's saying nice things. Wave them off, then make sure they keep going.",
-      "startsAt": "2027-01-01T00:00:00Z",
-      "endsAt": "2027-01-19T00:00:00Z",
-      "package": "https://sadogecrypto.github.io/drop-content/shoots/do-go-on/package.json",
-      "sha256": "1a0714f9e868e4a65d446014c5b618afd80ddb107f7b12bcc31b6b02cad5bb37",
-      "samples": {
-        "main": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/do-go-on/main.mp4",
-          "sha256": "106ebf03840b15439931a98bdb6b60d1747aa1e33b23c97521ad0618224b519d",
-          "bytes": 1387817
-        },
-        "backup": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/do-go-on/backup.mp4",
-          "sha256": "ab4fcf0a21af4d32cc6eebb7e4062ab7dc3034c42afcaee6647bf84b66947b3f",
-          "bytes": 1395020
-        }
-      },
-      "needsApp": "1.1"
-    },
-    {
       "id": "last-shot",
       "name": "Last shot",
       "tagline": "Give me your biggest poses. The second you stop posing, that's the shot.",
@@ -164,6 +142,28 @@
           "url": "https://sadogecrypto.github.io/drop-content/samples/parting-kiss/backup.mp4",
           "sha256": "76c587a028e6115eb5d210ed2b3750d3dde39ad79f11e961b9bcb49ea26018b1",
           "bytes": 1362294
+        }
+      },
+      "needsApp": "1.1"
+    },
+    {
+      "id": "do-go-on",
+      "name": "Do go on",
+      "tagline": "Someone's saying nice things. Wave them off, then make sure they keep going.",
+      "startsAt": "2027-01-15T00:00:00Z",
+      "endsAt": "2027-02-02T00:00:00Z",
+      "package": "https://sadogecrypto.github.io/drop-content/shoots/do-go-on/package.json",
+      "sha256": "1a0714f9e868e4a65d446014c5b618afd80ddb107f7b12bcc31b6b02cad5bb37",
+      "samples": {
+        "main": {
+          "url": "https://sadogecrypto.github.io/drop-content/samples/do-go-on/main.mp4",
+          "sha256": "106ebf03840b15439931a98bdb6b60d1747aa1e33b23c97521ad0618224b519d",
+          "bytes": 1387817
+        },
+        "backup": {
+          "url": "https://sadogecrypto.github.io/drop-content/samples/do-go-on/backup.mp4",
+          "sha256": "ab4fcf0a21af4d32cc6eebb7e4062ab7dc3034c42afcaee6647bf84b66947b3f",
+          "bytes": 1395020
         }
       },
       "needsApp": "1.1"
