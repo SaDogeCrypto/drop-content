@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updatedAt": "2026-12-29T05:10:36Z",
+  "updatedAt": "2026-12-29T22:37:26Z",
   "blocked": [
     "the-good-side"
   ],
@@ -76,6 +76,28 @@
           "url": "https://sadogecrypto.github.io/drop-content/samples/chair-dancing/backup.mp4",
           "sha256": "7b7782c14a8f35b1a85484ac6df914abacdc93ba76542a7f4a48adf2f384681d",
           "bytes": 1836505
+        }
+      },
+      "needsApp": "1.1"
+    },
+    {
+      "id": "still-dancing",
+      "name": "Still dancing",
+      "tagline": "You're home from a lovely date. Still dancing your half of the dance.",
+      "startsAt": "2027-01-01T00:00:00Z",
+      "endsAt": "2027-01-19T00:00:00Z",
+      "package": "https://sadogecrypto.github.io/drop-content/shoots/still-dancing/package.json",
+      "sha256": "2b2790b14aeab5414833a18376d0d67bfa95ed916b649c8273ee6eb8599bac18",
+      "samples": {
+        "main": {
+          "url": "https://sadogecrypto.github.io/drop-content/samples/still-dancing/main.mp4",
+          "sha256": "243f02384d9e7b285f0676e6164df4605ecc6e42aad6eeb292ef955eae35bc6f",
+          "bytes": 1640016
+        },
+        "backup": {
+          "url": "https://sadogecrypto.github.io/drop-content/samples/still-dancing/backup.mp4",
+          "sha256": "6af1856d93c6fe28fdc708ece1c059b5bfd054ce6d4481d3e0438856375eedeb",
+          "bytes": 1642443
         }
       },
       "needsApp": "1.1"
