@@ -129,6 +129,39 @@
             "type": "string",
             "minLength": 1,
             "pattern": "\\S"
+          },
+          "coach": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "look",
+              "feel",
+              "goes"
+            ],
+            "properties": {
+              "look": {
+                "enum": [
+                  "camera",
+                  "away"
+                ]
+              },
+              "feel": {
+                "enum": [
+                  "soft",
+                  "bold",
+                  "plain"
+                ]
+              },
+              "goes": {
+                "enum": [
+                  "hold",
+                  "flow",
+                  "travel",
+                  "quick",
+                  "land"
+                ]
+              }
+            }
           }
         }
       },
