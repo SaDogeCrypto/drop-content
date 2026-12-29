@@ -1,0 +1,364 @@
+{
+ "format": 2,
+ "id": "still-dancing",
+ "name": "Still dancing",
+ "tagline": "You're home from a lovely date. Still dancing your half of the dance.",
+ "caption": "Apparently the evening isn't over. #stilldancing #shootsie",
+ "sound": {
+  "title": "This week's song",
+  "artist": "On TikTok",
+  "url": "https://www.tiktok.com/",
+  "search": "Shootsie",
+  "length": 29.071,
+  "beats": [
+   0.482,
+   0.955,
+   1.427,
+   1.9,
+   2.372,
+   2.845,
+   3.317,
+   3.79,
+   4.262,
+   4.734,
+   5.207,
+   5.679,
+   6.152,
+   6.624,
+   7.097,
+   7.569,
+   8.042,
+   8.514,
+   8.987,
+   9.459,
+   9.932,
+   10.404,
+   10.877,
+   11.349,
+   11.822,
+   12.294,
+   12.767,
+   13.239,
+   13.712,
+   14.184,
+   14.657,
+   15.129,
+   15.601,
+   16.074,
+   16.546,
+   17.019,
+   17.491,
+   17.964
+  ]
+ },
+ "poses": [
+  {
+   "id": "big_smile",
+   "line": "Big smile. No, bigger.",
+   "text": "Big smile",
+   "image": "poses/big_smile.jpg",
+   "framing": "close_up",
+   "voice": "poses/big_smile.m4a"
+  },
+  {
+   "id": "side_sway",
+   "line": "Sway with me.",
+   "text": "Sway",
+   "image": "poses/side_sway.jpg",
+   "framing": "close_up",
+   "clip": "poses/side_sway.mp4",
+   "voice": "poses/side_sway.m4a"
+  },
+  {
+   "id": "over_shoulder",
+   "line": "Over your shoulder. Hi.",
+   "text": "Over the shoulder",
+   "image": "poses/over_shoulder.jpg",
+   "framing": "close_up",
+   "voice": "poses/over_shoulder.m4a"
+  },
+  {
+   "id": "hand_on_heart",
+   "line": "Hand on your heart.",
+   "text": "Aww",
+   "image": "poses/hand_on_heart.jpg",
+   "framing": "close_up",
+   "voice": "poses/hand_on_heart.m4a"
+  },
+  {
+   "id": "dance_hold",
+   "line": "Slow dance. Lead me.",
+   "text": "Slow dance",
+   "image": "poses/dance_hold.jpg",
+   "framing": "close_up",
+   "coach": {
+    "look": "away",
+    "feel": "soft",
+    "goes": "flow"
+   },
+   "clip": "poses/dance_hold.mp4",
+   "voice": "poses/dance_hold.m4a"
+  },
+  {
+   "id": "nestle_in",
+   "line": "Nestle in. Stay there.",
+   "text": "Nestle in",
+   "image": "poses/nestle_in.jpg",
+   "framing": "close_up",
+   "coach": {
+    "look": "away",
+    "feel": "soft",
+    "goes": "land"
+   },
+   "clip": "poses/nestle_in.mp4",
+   "voice": "poses/nestle_in.m4a"
+  }
+ ],
+ "style": {
+  "clicks": "none",
+  "sections": [
+   {
+    "from": 0,
+    "to": 24,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 0,
+      "pose": "big_smile",
+      "show": "photo",
+      "crop": "medium"
+     },
+     {
+      "at": 2,
+      "pose": "side_sway",
+      "show": "clip",
+      "crop": "wide"
+     },
+     {
+      "at": 6,
+      "pose": "side_sway",
+      "show": "clip",
+      "crop": "medium",
+      "freezeAt": 8
+     },
+     {
+      "at": 9,
+      "pose": "over_shoulder",
+      "show": "clip",
+      "crop": "medium",
+      "freezeAt": 12
+     },
+     {
+      "at": 13,
+      "pose": "hand_on_heart",
+      "show": "clip",
+      "crop": "wide",
+      "freezeAt": 15
+     },
+     {
+      "at": 16,
+      "pose": "hand_on_heart",
+      "show": "photo",
+      "crop": "medium"
+     },
+     {
+      "at": 19,
+      "pose": "dance_hold",
+      "show": "clip",
+      "crop": "wide",
+      "freezeAt": 23
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": [
+     {
+      "at": 7,
+      "type": "pulse",
+      "intensity": "low"
+     },
+     {
+      "at": 8,
+      "type": "pulse",
+      "intensity": "low"
+     }
+    ]
+   },
+   {
+    "from": 24,
+    "to": 32,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 24,
+      "pose": "dance_hold",
+      "show": "live_cutout",
+      "crop": "wide",
+      "freezeAt": 28
+     },
+     {
+      "at": 29,
+      "pose": "nestle_in",
+      "show": "live_cutout",
+      "crop": "wide"
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": [
+     {
+      "at": 31,
+      "type": "pulse",
+      "intensity": "low"
+     }
+    ]
+   },
+   {
+    "from": 32,
+    "to": 38,
+    "opens": "clear",
+    "background": {
+     "type": "color",
+     "color": "p1"
+    },
+    "layout": {
+     "type": "full"
+    },
+    "cues": [
+     {
+      "at": 32,
+      "pose": "nestle_in",
+      "show": "photo",
+      "crop": "wide"
+     }
+    ],
+    "in": {
+     "move": "cut"
+    },
+    "during": {
+     "move": "still"
+    },
+    "out": {
+     "move": "cut"
+    },
+    "look": {
+     "color": "color",
+     "whenFrozen": "same",
+     "border": "none",
+     "shadow": false
+    },
+    "changes": [],
+    "accents": []
+   }
+  ],
+  "overlays": [],
+  "palette": [
+   "#FF9BCD",
+   "#75E5D1"
+  ]
+ },
+ "files": {
+  "poses/big_smile.jpg": {
+   "bytes": 215079,
+   "sha256": "13dce086fb0c73750a5524732c8e795c873f3b6a4b02828585435ea09ae17f55"
+  },
+  "poses/side_sway.jpg": {
+   "bytes": 175356,
+   "sha256": "89267a963b1cd476e63aee6d566d7e29017007531f3fd06163a7bfd917e7261c"
+  },
+  "poses/side_sway.mp4": {
+   "bytes": 595777,
+   "sha256": "d9d400694da2e369c99b4739cb9ccefc6005985e5294c21a45b5099600ebd1fe"
+  },
+  "poses/over_shoulder.jpg": {
+   "bytes": 153366,
+   "sha256": "9749a2c6644b6baaa1b0cf4f45e6752bfd5517d57d2585689faa620487722dea"
+  },
+  "poses/hand_on_heart.jpg": {
+   "bytes": 179880,
+   "sha256": "2e30eeabff2c237885aa400103e1e2480a7e6dca39f6dc9a4502c4c1c8181147"
+  },
+  "poses/dance_hold.jpg": {
+   "bytes": 131683,
+   "sha256": "ef0588a57e0418b32e3037ce4b7777446d4e0d0e483e28d04ae6e2badf88e090"
+  },
+  "poses/dance_hold.mp4": {
+   "bytes": 417565,
+   "sha256": "cb980f57c39bf6fb407e66a7a162b7c8b619b35e3fd53b86172aad6a467284a1"
+  },
+  "poses/nestle_in.jpg": {
+   "bytes": 150108,
+   "sha256": "a5e738d480d14807f7250c5447e76905947b152edbaded38553d365a0096b01e"
+  },
+  "poses/nestle_in.mp4": {
+   "bytes": 415888,
+   "sha256": "7e953ddec231c9768631fcba82516673dfc8ba0368cb77bdfb2f9d656f188eb9"
+  },
+  "poses/big_smile.m4a": {
+   "bytes": 29652,
+   "sha256": "174e33068943f85443f6061edabc65a7ac915634c9e15f13e1fe351badb00b57"
+  },
+  "poses/side_sway.m4a": {
+   "bytes": 19141,
+   "sha256": "d9464b1b5e959b5369e6cc8507a28558d7cf4073fb9c9997e8e50c0ffb11ff7a"
+  },
+  "poses/over_shoulder.m4a": {
+   "bytes": 26428,
+   "sha256": "86796e6add8e5fa4c009b295294d514f62b882b676ce347e90c63e45f49c2c4a"
+  },
+  "poses/hand_on_heart.m4a": {
+   "bytes": 19779,
+   "sha256": "65ba26590f97ae0e7ffd60d1250ef79400a81709ee8759ff731f78e853f1ff3a"
+  },
+  "poses/dance_hold.m4a": {
+   "bytes": 28448,
+   "sha256": "f15abb1fd4941f841c4028ff7fed95663f2095fc546228e79e42240b1df5db0e"
+  },
+  "poses/nestle_in.m4a": {
+   "bytes": 30888,
+   "sha256": "7afba60370350b3ada3ed3965249c529ecfb8bc6690c1ffa6d5b0ea5b8666564"
+  }
+ }
+}
