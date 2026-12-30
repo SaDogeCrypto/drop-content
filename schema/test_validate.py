@@ -196,6 +196,12 @@ class Repo(Base):
         fx.write(os.path.join(self.root, "samples", "w1", "main.mp4"), fx.MP4 + b"new")
         git("commit", "-qam", "five")
         self.assertEqual(self.main("--since", "base")[0], 1)
+        # so do new sample videos
+        listed = os.path.join(self.root, "schema", "refreshed.json")
+        fx.write(listed, b'{"samples/w1": "%s"}' % (b"0" * 64))
+        self.assertEqual(self.main("--since", "base")[0], 1)
+        fx.write(listed, json.dumps({"samples/w1": v.videos_mark(os.path.join(self.root, "samples", "w1"))}).encode())
+        self.assertEqual(self.main("--since", "base")[0], 0)
 
 
 if __name__ == "__main__":
