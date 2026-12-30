@@ -287,8 +287,8 @@
    "sha256": "c672f40892c17cf409f99b77fb66d45b3191b58cfd7f3e1744b946d2d0946427"
   },
   "poses/bashful.mp4": {
-   "bytes": 584254,
-   "sha256": "3f6ab902ec9112c2091fb2058dc4e3b33b58bc5bddacf47f6e6c74ec004f46f4"
+   "bytes": 578050,
+   "sha256": "7a429bfe9617d5502135929ce6f8c30ec07fc076618106b4e040e31e6ab711d2"
   },
   "poses/say_again.jpg": {
    "bytes": 154904,
@@ -303,8 +303,8 @@
    "sha256": "997a863879be046cfa46bcb2ebbd6bbabb02592e7eb54bf5d8dbcd94398276cb"
   },
   "poses/come_here.mp4": {
-   "bytes": 505100,
-   "sha256": "c5c73d6f6dd379b14847fe3d15277c383671368412f7a757175e6894fbc1332e"
+   "bytes": 529578,
+   "sha256": "f5e64447463e78b385bd3491a38ca14713af3e0130024be1b0bfe982909fcf0a"
   },
   "poses/shoulder_shrug.jpg": {
    "bytes": 222199,
@@ -319,8 +319,8 @@
    "sha256": "3cff70b1904419a19ae923a5fe570466190bbeb3269931666497f397aa5fd96a"
   },
   "poses/tiny_wink.mp4": {
-   "bytes": 525431,
-   "sha256": "5c7017e57cfd1a6f203819be9a0aef1f437bc51bac00c4fff78fbe7366b20508"
+   "bytes": 542277,
+   "sha256": "cdf310fb459fb60929aef230154b231b722b114e8a23629da7fc8180b80a19b3"
   },
   "poses/bashful.m4a": {
    "bytes": 26975,

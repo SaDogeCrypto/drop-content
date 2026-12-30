@@ -228,16 +228,16 @@
    "sha256": "abed5e75a0f5cc21d2596553ad6979f78d05497a5ea2076f560f4eee386dd0c6"
   },
   "poses/wave_bye.mp4": {
-   "bytes": 464197,
-   "sha256": "19b5324c58fd27b2e6b41bd564f52a1821e5ec69ad58bbfcf0c05d6ee2283a1e"
+   "bytes": 598454,
+   "sha256": "526bf68ec4ef5901cf58e92e313595dea1fde6e4e7b767faed0d09de4c243e8f"
   },
   "poses/side_sway.jpg": {
-   "bytes": 175356,
-   "sha256": "89267a963b1cd476e63aee6d566d7e29017007531f3fd06163a7bfd917e7261c"
+   "bytes": 160854,
+   "sha256": "9c577b9961f7b3f03a233938831ee6da36ac2c6c6a18c3173c76a52753ccd887"
   },
   "poses/side_sway.mp4": {
-   "bytes": 595777,
-   "sha256": "d9d400694da2e369c99b4739cb9ccefc6005985e5294c21a45b5099600ebd1fe"
+   "bytes": 526234,
+   "sha256": "fc9f5912ddeac97be64f89760692229d80ce1ee552bb61173c41f2a2c1c71dd3"
   },
   "poses/chin_on_hand.jpg": {
    "bytes": 179016,
