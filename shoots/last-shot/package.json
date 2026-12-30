@@ -53,7 +53,7 @@
  "poses": [
   {
    "id": "arms_crossed",
-   "line": "Fold your arms. Firmly.",
+   "line": "Arms crossed. Impress me.",
    "text": "Arms crossed",
    "image": "poses/arms_crossed.jpg",
    "framing": "close_up",
@@ -61,7 +61,7 @@
   },
   {
    "id": "chin_up",
-   "line": "Chin up. Higher.",
+   "line": "Chin up. Own it.",
    "text": "Chin up",
    "image": "poses/chin_up.jpg",
    "framing": "close_up",
@@ -69,7 +69,7 @@
   },
   {
    "id": "shoulder_brush",
-   "line": "Brush off your shoulder.",
+   "line": "Brush it off.",
    "text": "Brush it off",
    "image": "poses/shoulder_brush.jpg",
    "framing": "close_up",
@@ -78,7 +78,7 @@
   },
   {
    "id": "one_brow",
-   "line": "Raise one eyebrow.",
+   "line": "One eyebrow. Really?",
    "text": "One eyebrow",
    "image": "poses/one_brow.jpg",
    "framing": "close_up",
@@ -86,7 +86,7 @@
   },
   {
    "id": "eyes_closed",
-   "line": "Close your eyes.",
+   "line": "Eyes closed. Drift off.",
    "text": "Eyes closed",
    "image": "poses/eyes_closed.jpg",
    "framing": "close_up",
@@ -94,7 +94,7 @@
   },
   {
    "id": "straight_stare",
-   "line": "Eyes on me.",
+   "line": "Look right at me.",
    "text": "Eyes on me",
    "image": "poses/straight_stare.jpg",
    "framing": "close_up",
@@ -224,28 +224,28 @@
    "sha256": "ee221dd0dd65a322ff0adbc3a3c2a2c47be714ec1267540274db27aea2e40fdd"
   },
   "poses/arms_crossed.m4a": {
-   "bytes": 23466,
-   "sha256": "51a8c76ba1143a769c0ded9b7f4c7174790f0bb65067f10a7fd9efaabef61916"
+   "bytes": 28182,
+   "sha256": "110f7dcf95f8239666824b29cc8886dd18cf7e403f2ccfb73f8f070cdac54378"
   },
   "poses/chin_up.m4a": {
-   "bytes": 19696,
-   "sha256": "1ed9323e9fd3192444d672d363797bf360ba1e35c46b0c8392a0ea8b2e935976"
+   "bytes": 23803,
+   "sha256": "18b86da21b1cb87baa1f6a7153653665e5d8a683dbb03c9052d49a9b769169a3"
   },
   "poses/shoulder_brush.m4a": {
-   "bytes": 30131,
-   "sha256": "3a7cd1256387f7a639fd29ab59a289beb2de08344cddd4f7f68b986b4dbcf025"
+   "bytes": 11430,
+   "sha256": "7a4aa77b30869d75d1e86b16ea55217c1c4936d9887d69a645dd49fc18a3bda3"
   },
   "poses/one_brow.m4a": {
-   "bytes": 23126,
-   "sha256": "6acb440444989708c9f2920fcc49b3e6f87a1015f6a95637c1ad3a54e7f83cc7"
+   "bytes": 38711,
+   "sha256": "4b6b64a9907f89d23f6ab4a165a7b41010fece1185cb3c3154ada05abdcfa234"
   },
   "poses/eyes_closed.m4a": {
-   "bytes": 14465,
-   "sha256": "c5f0c0912f3ff7bcf2c33b63a7ec479e611489d94680b8bf307fa8dfa74c71ff"
+   "bytes": 41388,
+   "sha256": "9be22b24ed282dd046b8a914930ca46271a6c92d62c5a662bc9e26776c5221ea"
   },
   "poses/straight_stare.m4a": {
-   "bytes": 12802,
-   "sha256": "98156c31439ce3de786123ddc8f0b95f149fb2d582b5ab8e133738e146ee93cf"
+   "bytes": 24636,
+   "sha256": "68dbec7cfef4ca8447014131622bbc091a6e9f3d44ba3bc4b6a2fdf8d4129c61"
   }
  }
 }

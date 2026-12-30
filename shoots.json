@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updatedAt": "2026-12-30T04:45:25Z",
+  "updatedAt": "2026-12-30T23:56:10Z",
   "blocked": [
     "the-good-side"
   ],
@@ -21,7 +21,7 @@
       "startsAt": "2026-12-22T00:00:00Z",
       "endsAt": "2027-01-08T00:00:00Z",
       "package": "https://sadogecrypto.github.io/drop-content/shoots/take-it-in/package.json",
-      "sha256": "924074050545426274f0b877db1b065b95a8917a47d34043ded40fb40d6e04e2",
+      "sha256": "856089d0c4a806f713e6ebb18ae321bcb80376bf957e700377d1aeea2b3a6ff3",
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/take-it-in/main.mp4",
@@ -43,7 +43,7 @@
       "startsAt": "2026-12-25T00:00:00Z",
       "endsAt": "2027-01-12T00:00:00Z",
       "package": "https://sadogecrypto.github.io/drop-content/shoots/one-song/package.json",
-      "sha256": "44685bb4573cbcce1c4cb9de8df0a9805107f634af8ca1867c2c4e6a5edc5528",
+      "sha256": "9c61d63a9ca866586d44d3bc9f24f98799561b52e6b40fc640b8b9d5dfca1c9d",
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/one-song/main.mp4",
@@ -65,7 +65,7 @@
       "startsAt": "2026-12-29T00:00:00Z",
       "endsAt": "2027-01-15T00:00:00Z",
       "package": "https://sadogecrypto.github.io/drop-content/shoots/chair-dancing/package.json",
-      "sha256": "d00e5429d52ba0c3e1513a2d2a7d88fced2c5735698a715636ba720546cfc56e",
+      "sha256": "c3b54c57b0c95d6a1a660003d2fce62485919b226fe0cd90bd66861cee536299",
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/chair-dancing/main.mp4",
@@ -109,7 +109,7 @@
       "startsAt": "2027-01-05T00:00:00Z",
       "endsAt": "2027-01-22T00:00:00Z",
       "package": "https://sadogecrypto.github.io/drop-content/shoots/last-shot/package.json",
-      "sha256": "c47b0b9e29aeb569731e0a0989002bcab7f116ea696eaa08864dbe798d1192a2",
+      "sha256": "4c41ececead9c1745ccf077c5bc50c227972da0c64eeecec5ec1e3421acad908",
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/last-shot/main.mp4",
@@ -131,7 +131,7 @@
       "startsAt": "2027-01-08T00:00:00Z",
       "endsAt": "2027-01-26T00:00:00Z",
       "package": "https://sadogecrypto.github.io/drop-content/shoots/rain-check/package.json",
-      "sha256": "b023b644d82c341be517757bb2281fe811fc951f78a2bcc7c72a30af55e52418",
+      "sha256": "5ff26bc72f7f53e3421b0ec810297e2b10e43ed6aa5c5208ff7091803023d12e",
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/rain-check/main.mp4",
@@ -153,7 +153,7 @@
       "startsAt": "2027-01-12T00:00:00Z",
       "endsAt": "2027-01-29T00:00:00Z",
       "package": "https://sadogecrypto.github.io/drop-content/shoots/parting-kiss/package.json",
-      "sha256": "5c8512bb800a5dec9c39e07206d232bcf4b643908809cc22ab8cec1e46f1418e",
+      "sha256": "f2f19c6f70aa728c831f7ad507bc417cf41ef489ad7468887ee841b00936e995",
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/parting-kiss/main.mp4",
@@ -175,7 +175,7 @@
       "startsAt": "2027-01-15T00:00:00Z",
       "endsAt": "2027-02-02T00:00:00Z",
       "package": "https://sadogecrypto.github.io/drop-content/shoots/do-go-on/package.json",
-      "sha256": "2c4ab6f5ebcc38f2562d70f83120e5d2c31fc98a3a44e5280099b18f68a3cb28",
+      "sha256": "37df4b3321d28a93c0ddafdda466c0a2f2a820e334e5420d0865e684db81090a",
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/do-go-on/main.mp4",

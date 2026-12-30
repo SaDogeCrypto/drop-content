@@ -1,10 +1,10 @@
 {
- "chair-dancing": "d00e5429d52ba0c3e1513a2d2a7d88fced2c5735698a715636ba720546cfc56e",
- "do-go-on": "2c4ab6f5ebcc38f2562d70f83120e5d2c31fc98a3a44e5280099b18f68a3cb28",
- "last-shot": "c47b0b9e29aeb569731e0a0989002bcab7f116ea696eaa08864dbe798d1192a2",
- "one-song": "44685bb4573cbcce1c4cb9de8df0a9805107f634af8ca1867c2c4e6a5edc5528",
- "parting-kiss": "5c8512bb800a5dec9c39e07206d232bcf4b643908809cc22ab8cec1e46f1418e",
- "rain-check": "b023b644d82c341be517757bb2281fe811fc951f78a2bcc7c72a30af55e52418",
+ "chair-dancing": "c3b54c57b0c95d6a1a660003d2fce62485919b226fe0cd90bd66861cee536299",
+ "do-go-on": "37df4b3321d28a93c0ddafdda466c0a2f2a820e334e5420d0865e684db81090a",
+ "last-shot": "4c41ececead9c1745ccf077c5bc50c227972da0c64eeecec5ec1e3421acad908",
+ "one-song": "9c61d63a9ca866586d44d3bc9f24f98799561b52e6b40fc640b8b9d5dfca1c9d",
+ "parting-kiss": "f2f19c6f70aa728c831f7ad507bc417cf41ef489ad7468887ee841b00936e995",
+ "rain-check": "5ff26bc72f7f53e3421b0ec810297e2b10e43ed6aa5c5208ff7091803023d12e",
  "samples/chair-dancing": "aee391c30c6ae131502ebe991d97fc754b12f0946e804c0d03d804229b6db3f0",
  "samples/do-go-on": "dd92db54f2f9b563d7a0e60aaeeb78d2ddb756ff2f1085869cb0d1dc3e3c9d16",
  "samples/last-shot": "cc9250436ac8c20cab27f266ff7d829cf97a8ffd4a5a6077bcb72b6c3efd72ba",
@@ -14,5 +14,5 @@
  "samples/still-dancing": "f257d1df7cd0b6a4ceb67d7dd28d165cc5732a93abc02f4062a69da302cfccd4",
  "samples/take-it-in": "cda2f28dba883fe2ba6ab195ba2f5a2b01567a43fddf1bee0a9ba555bd4bebf3",
  "still-dancing": "ddb2da2cadfbb080ff81c1215cd37ea93583e1e2392df91abd82b22c8a882691",
- "take-it-in": "924074050545426274f0b877db1b065b95a8917a47d34043ded40fb40d6e04e2"
+ "take-it-in": "856089d0c4a806f713e6ebb18ae321bcb80376bf957e700377d1aeea2b3a6ff3"
 }

@@ -39,7 +39,7 @@
  "poses": [
   {
    "id": "head_tilt",
-   "line": "Tilt your head.",
+   "line": "Tilt your head. Hmm?",
    "text": "Head tilt",
    "image": "poses/head_tilt.jpg",
    "framing": "close_up",
@@ -47,7 +47,7 @@
   },
   {
    "id": "finger_snap",
-   "line": "Snap those fingers.",
+   "line": "Snap. And again.",
    "text": "Finger snap",
    "image": "poses/finger_snap.jpg",
    "framing": "close_up",
@@ -64,7 +64,7 @@
   },
   {
    "id": "shoulder_groove",
-   "line": "Get those shoulders going.",
+   "line": "Shoulders. Feel it.",
    "text": "Shoulders",
    "image": "poses/shoulder_groove.jpg",
    "framing": "close_up",
@@ -73,7 +73,7 @@
   },
   {
    "id": "laugh",
-   "line": "Give me a laugh.",
+   "line": "Laugh. I'm very funny.",
    "text": "Laugh",
    "image": "poses/laugh.jpg",
    "framing": "close_up",
@@ -81,7 +81,7 @@
   },
   {
    "id": "hands_up",
-   "line": "Arms up and sway.",
+   "line": "Hands up. Sway.",
    "text": "Arms up",
    "image": "poses/hands_up.jpg",
    "framing": "close_up",
@@ -284,28 +284,28 @@
    "sha256": "8b73c776c25ca429d7f09d13a7f6d29202f89f7d1e515d0557fb5f2db92c528d"
   },
   "poses/head_tilt.m4a": {
-   "bytes": 12163,
-   "sha256": "b9eb8fce20eefe258e30299bc20a186c125adfabf6e385bbba08da996994f7ce"
+   "bytes": 23863,
+   "sha256": "32c169e45f6b6e89fc6172db86fa9bb5d65cb8a5ee38c388002209ead7ba6a4d"
   },
   "poses/finger_snap.m4a": {
-   "bytes": 19872,
-   "sha256": "3288a4f4e9f89b23b7ae944e21dbac424fc52860408c2c8bc95ee92e748e66e5"
+   "bytes": 30164,
+   "sha256": "583c5be4b5a31e11fcbef6268a5094ed5634e2e38dd9ca8e90a2976a3ee43daa"
   },
   "poses/one_brow.m4a": {
    "bytes": 38711,
    "sha256": "4b6b64a9907f89d23f6ab4a165a7b41010fece1185cb3c3154ada05abdcfa234"
   },
   "poses/shoulder_groove.m4a": {
-   "bytes": 25808,
-   "sha256": "efdc886c60085c02d86a1ee1ec282cdbd67dfe71ffa270c80c9285ba12110356"
+   "bytes": 26126,
+   "sha256": "9be0661074b5c8e58846363e8e159a134fa684ce2f289bf338344ec2a44b54bf"
   },
   "poses/laugh.m4a": {
-   "bytes": 28915,
-   "sha256": "7ce240abf7711140e3918b50635d19eb20ea74a80560a0b64bb6ec119fb79043"
+   "bytes": 30110,
+   "sha256": "f533a58869d3e4f513e8f76f3de73f28119b5498b1a675bc17a406c7fca4b81d"
   },
   "poses/hands_up.m4a": {
-   "bytes": 38354,
-   "sha256": "2cc4df4111f6f3a34e67f462b133761e26b5dbb7f8daecec14e99736fed6f064"
+   "bytes": 32849,
+   "sha256": "fc4469dda041007e3b6156110d2ac1ca5dc45407be26c6f53813fb146c671d07"
   }
  }
 }
