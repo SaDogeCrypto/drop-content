@@ -48,7 +48,7 @@
  "poses": [
   {
    "id": "sleepy_stretch",
-   "line": "Big stretch. No rush.",
+   "line": "Stretch it out, sleepyhead.",
    "text": "No rush",
    "image": "poses/sleepy_stretch.jpg",
    "framing": "close_up",
@@ -57,7 +57,7 @@
   },
   {
    "id": "wave_bye",
-   "line": "Wave your plans goodbye.",
+   "line": "Wave. Bye now.",
    "text": "Bye, plans",
    "image": "poses/wave_bye.jpg",
    "framing": "close_up",
@@ -66,7 +66,7 @@
   },
   {
    "id": "side_sway",
-   "line": "Sway, nice and slow.",
+   "line": "Sway with me.",
    "text": "Nice and slow",
    "image": "poses/side_sway.jpg",
    "framing": "close_up",
@@ -75,7 +75,7 @@
   },
   {
    "id": "chin_on_hand",
-   "line": "Chin on hand. Bliss.",
+   "line": "Chin on your hand.",
    "text": "Bliss",
    "image": "poses/chin_on_hand.jpg",
    "framing": "close_up",
@@ -83,7 +83,7 @@
   },
   {
    "id": "finger_to_lips",
-   "line": "Shh. You're busy today.",
+   "line": "Shh. Don't tell.",
    "text": "Very busy",
    "image": "poses/finger_to_lips.jpg",
    "framing": "close_up",
@@ -91,7 +91,7 @@
   },
   {
    "id": "hug_yourself",
-   "line": "Hug yourself. Good decision.",
+   "line": "Give yourself a hug.",
    "text": "Good decision",
    "image": "poses/hug_yourself.jpg",
    "framing": "close_up",
@@ -252,28 +252,28 @@
    "sha256": "22c5b77229b9deb225ea9cde3a5b6fd184b53830babc8fcbe5d58b8357320f49"
   },
   "poses/sleepy_stretch.m4a": {
-   "bytes": 32343,
-   "sha256": "21531cdec4309edcb14d8375bc2a26408d07e991cf81fee6ccdfe0b15ab95c8d"
+   "bytes": 24513,
+   "sha256": "b7a3d0040bca693b52e41b2da0fd762728d46b3395aa4372394337815c7d9773"
   },
   "poses/wave_bye.m4a": {
-   "bytes": 24962,
-   "sha256": "1bf9495c6c4904f81d8af6753baf1720d0ac279cce22c11640c35b45d2007b84"
+   "bytes": 20548,
+   "sha256": "6b766f194906c7f59562aabc11ae58b652bfeecc7e92d9c49abc7fc86b71b1e5"
   },
   "poses/side_sway.m4a": {
-   "bytes": 25531,
-   "sha256": "f13983d07479d2a0d629aa708cd1d570262180351b286fafc158078b440cee74"
+   "bytes": 19141,
+   "sha256": "d9464b1b5e959b5369e6cc8507a28558d7cf4073fb9c9997e8e50c0ffb11ff7a"
   },
   "poses/chin_on_hand.m4a": {
-   "bytes": 36638,
-   "sha256": "42d8de6f1f464aef7edf0e4cff3895db51979c06bc6ad8cf80b101ef6320836b"
+   "bytes": 18052,
+   "sha256": "f02b75e044594e2cc361b0126dd895841ba8ffd12cfcf5fffb82b2e578d63227"
   },
   "poses/finger_to_lips.m4a": {
-   "bytes": 33345,
-   "sha256": "8ef383bbe6fd923ff518e3280f002a694b43ccd109f356d0b2ae81c42fc0f54f"
+   "bytes": 26404,
+   "sha256": "4625385bae31feca13eb4e692ec0a99e85ca5973aee76772a00a6dc5052c3911"
   },
   "poses/hug_yourself.m4a": {
-   "bytes": 31496,
-   "sha256": "d120b79d7e997c16a06d2b78909e5b88ec50f5875c75d14dec5bf943b6cdf71d"
+   "bytes": 19088,
+   "sha256": "0568d973e4bc842f557ba036fa20a5d8848331ed850d26a414560b41d88725c4"
   }
  }
 }

@@ -57,7 +57,7 @@
   },
   {
    "id": "say_again",
-   "line": "Hand to ear. Pardon?",
+   "line": "Say that again?",
    "text": "pardon?",
    "image": "poses/say_again.jpg",
    "framing": "close_up",
@@ -65,7 +65,7 @@
   },
   {
    "id": "stop_there",
-   "line": "Palm out. Oh, stop.",
+   "line": "Stop. Right there.",
    "text": "oh, stop",
    "image": "poses/stop_there.jpg",
    "framing": "close_up",
@@ -73,7 +73,7 @@
   },
   {
    "id": "come_here",
-   "line": "Now beckon. Go on.",
+   "line": "Come here, you.",
    "text": "go on",
    "image": "poses/come_here.jpg",
    "framing": "close_up",
@@ -82,7 +82,7 @@
   },
   {
    "id": "shoulder_shrug",
-   "line": "Shrug. If you insist.",
+   "line": "Shrug. Who, me?",
    "text": "if you insist",
    "image": "poses/shoulder_shrug.jpg",
    "framing": "close_up",
@@ -90,7 +90,7 @@
   },
   {
    "id": "just_me",
-   "line": "Hand to chest. Obviously.",
+   "line": "Me? Yes, me.",
    "text": "obviously",
    "image": "poses/just_me.jpg",
    "framing": "close_up",
@@ -327,24 +327,24 @@
    "sha256": "a63c5aff1c28a157ea52e775de8cb05e5375c4c812811713fa07f0630c3eb7b8"
   },
   "poses/say_again.m4a": {
-   "bytes": 23102,
-   "sha256": "721ba8154096690b9d7e5223724af5871a349b59ab3ab01e9a3b2065d65f394a"
+   "bytes": 14892,
+   "sha256": "25742ad7626e742d9df3629c7151b28f00b2827adc469415878706ff48e0b108"
   },
   "poses/stop_there.m4a": {
-   "bytes": 33259,
-   "sha256": "845192d9797030a191027c7aeb0e1fbdd22fa04673909405a2cf9fa031abcf33"
+   "bytes": 19237,
+   "sha256": "99995e0aceb15a447572acf9dedd493f72b21bc0a954c52a8af758bd405e4acd"
   },
   "poses/come_here.m4a": {
-   "bytes": 23567,
-   "sha256": "d2b7b143892f615a9538b5569373cc6a2ecfff916c69ee06ca3ce0921a9a2920"
+   "bytes": 20206,
+   "sha256": "2f053ac1b2e63c935275b5bb8fcc577d47587fd03268c183eeec1e8ea7668dd0"
   },
   "poses/shoulder_shrug.m4a": {
-   "bytes": 36529,
-   "sha256": "51a8973a10b82cb273108c2828da702a3913630b351bbe1a13cbd9345d67b6eb"
+   "bytes": 28171,
+   "sha256": "92183daf9158913b262f3bf816aeb5ef56485eccfd3d6e0c0361149ddc4701fd"
   },
   "poses/just_me.m4a": {
-   "bytes": 27675,
-   "sha256": "6c4442c62f021b047dbf6e3731f0ad7aec9684dbef08766b4d2416c9d4974aec"
+   "bytes": 34571,
+   "sha256": "ce1c8f0062ae1af8db8a59399196b87614136c968c37d57df68e9f9d2a496878"
   },
   "poses/tiny_wink.m4a": {
    "bytes": 24013,

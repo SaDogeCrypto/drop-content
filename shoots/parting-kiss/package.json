@@ -36,7 +36,7 @@
  "poses": [
   {
    "id": "side_eye",
-   "line": "Glance sideways. Very casual.",
+   "line": "Side-eye. Judge me.",
    "text": "Glance sideways",
    "image": "poses/side_eye.jpg",
    "framing": "close_up",
@@ -53,7 +53,7 @@
   },
   {
    "id": "nope",
-   "line": "Slow shake. Nope.",
+   "line": "Shake your head. Nope.",
    "text": "Shake your head",
    "image": "poses/nope.jpg",
    "framing": "close_up",
@@ -62,7 +62,7 @@
   },
   {
    "id": "chin_up",
-   "line": "Chin up. Lovely.",
+   "line": "Chin up. Own it.",
    "text": "Chin up",
    "image": "poses/chin_up.jpg",
    "framing": "close_up",
@@ -70,7 +70,7 @@
   },
   {
    "id": "kissy_face",
-   "line": "Pucker up. Hold it.",
+   "line": "A kiss. Mean it.",
    "text": "Hold that kiss",
    "image": "poses/kissy_face.jpg",
    "framing": "close_up",
@@ -78,7 +78,7 @@
   },
   {
    "id": "chin_down",
-   "line": "Chin down. Eyes up.",
+   "line": "Chin down. Dare me.",
    "text": "Chin down",
    "image": "poses/chin_down.jpg",
    "framing": "close_up",
@@ -86,7 +86,7 @@
   },
   {
    "id": "blow_kiss",
-   "line": "Blow a kiss goodbye.",
+   "line": "Blow me a kiss.",
    "text": "Kiss goodbye",
    "image": "poses/blow_kiss.jpg",
    "framing": "close_up",
@@ -222,32 +222,32 @@
    "sha256": "e1891ed27ed6fe5dd73c6fea25ee6bd6796257da4f36b1dfc4f0dedae15679bd"
   },
   "poses/side_eye.m4a": {
-   "bytes": 31379,
-   "sha256": "3196bc4072466fb0c897bd9d632b2d293aeebb5430111ee51975f1d404996b8b"
+   "bytes": 28366,
+   "sha256": "46eefbb5af3393a8f89e4d3ca24f9ef9bc639777aef1c9d245a1ad34eeb9af27"
   },
   "poses/lean_in.m4a": {
    "bytes": 27260,
    "sha256": "6eadcbb977961cefdbcb0055fd28d55947a23c19e5bf30712cce0e1a53218122"
   },
   "poses/nope.m4a": {
-   "bytes": 19440,
-   "sha256": "863ba4cb08f7b7aa475b36385f5cf1bcac13e2c0e01ae46ed23ce13ca265f93f"
+   "bytes": 24170,
+   "sha256": "52408d99ebd408a71542b5ea1c5f3134b8e21e423126a5e27e67e8f507395ea5"
   },
   "poses/chin_up.m4a": {
-   "bytes": 18802,
-   "sha256": "bdb98f566268723e74fcf1af57109aeefe21c10e27442b2e508c41c492427736"
+   "bytes": 23803,
+   "sha256": "18b86da21b1cb87baa1f6a7153653665e5d8a683dbb03c9052d49a9b769169a3"
   },
   "poses/kissy_face.m4a": {
-   "bytes": 22944,
-   "sha256": "53311a49101b97a1640ec41c47af0f640f5e9732fdb459847efd67bf56e9cd8f"
+   "bytes": 28710,
+   "sha256": "60c3cfde0d2bad300ae6a676614e7246cdd748b4c2ccc6ba2376344792c51507"
   },
   "poses/chin_down.m4a": {
-   "bytes": 29361,
-   "sha256": "160a65300c32a3b13a9ede6d8a87d412a1ea5c7de0062f5fdacba5d0bcd842c2"
+   "bytes": 28404,
+   "sha256": "20ac6373c6aee7628fd61b171ab5050c83a2e6ff92dbe3c6dfa79debbe4547a7"
   },
   "poses/blow_kiss.m4a": {
-   "bytes": 19301,
-   "sha256": "1c016669b4f5c0636b8bd735cbaa0faabd5f7bc264bf15529986dbbd97e9a4b3"
+   "bytes": 14550,
+   "sha256": "64b1449e53d7f9bec4c35e156458163c3676e20ee104792779e04a9819ce4f64"
   }
  }
 }

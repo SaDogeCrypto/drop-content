@@ -46,7 +46,7 @@
  "poses": [
   {
    "id": "chin_on_hand",
-   "line": "Chin on hand. Get comfy.",
+   "line": "Chin on your hand.",
    "text": "Get comfy",
    "image": "poses/chin_on_hand.jpg",
    "framing": "close_up",
@@ -54,7 +54,7 @@
   },
   {
    "id": "chin_up",
-   "line": "Chin up. Stay there.",
+   "line": "Chin up. Own it.",
    "text": "Stay there",
    "image": "poses/chin_up.jpg",
    "framing": "close_up",
@@ -62,7 +62,7 @@
   },
   {
    "id": "side_eye",
-   "line": "Eyes to the side.",
+   "line": "Side-eye. Judge me.",
    "text": "Oh, hi",
    "image": "poses/side_eye.jpg",
    "framing": "close_up",
@@ -78,7 +78,7 @@
   },
   {
    "id": "slow_turn",
-   "line": "Turn to me. Slowly.",
+   "line": "Slowly. Come to me.",
    "text": "No rush",
    "image": "poses/slow_turn.jpg",
    "framing": "close_up",
@@ -87,7 +87,7 @@
   },
   {
    "id": "lean_in",
-   "line": "Come closer. Hold it.",
+   "line": "Lean in. Closer.",
    "text": "Take it in",
    "image": "poses/lean_in.jpg",
    "framing": "close_up",
@@ -270,28 +270,28 @@
    "sha256": "f589741ef349a469a35c64cb525ed10379447281a7c67d89a35122a1026a0223"
   },
   "poses/chin_on_hand.m4a": {
-   "bytes": 35339,
-   "sha256": "3da4eb61d5969bc712a44488eb63d92d621af795febc07996b9328fd6ceb3f64"
+   "bytes": 18052,
+   "sha256": "f02b75e044594e2cc361b0126dd895841ba8ffd12cfcf5fffb82b2e578d63227"
   },
   "poses/chin_up.m4a": {
-   "bytes": 28953,
-   "sha256": "440e5d6d7fd3e538e90fb52d1ae7000a65d244950742cfdb69cbd107725037b5"
+   "bytes": 23803,
+   "sha256": "18b86da21b1cb87baa1f6a7153653665e5d8a683dbb03c9052d49a9b769169a3"
   },
   "poses/side_eye.m4a": {
-   "bytes": 21955,
-   "sha256": "99390c1596196cc91b99804234dd708f51d46773c7e8088013aefa22505cccb1"
+   "bytes": 28366,
+   "sha256": "46eefbb5af3393a8f89e4d3ca24f9ef9bc639777aef1c9d245a1ad34eeb9af27"
   },
   "poses/hand_behind_head.m4a": {
    "bytes": 19362,
    "sha256": "52728909c18ec345c7bab4bdf1a7162bdf674cedb57506ccb2e544337a709041"
   },
   "poses/slow_turn.m4a": {
-   "bytes": 31677,
-   "sha256": "0b680b156b69336d0ab7451fae02da4b66d28d63895c1dddd89747b7fc33c120"
+   "bytes": 30549,
+   "sha256": "0fb9fa5b7c78f21aa11b6d4a6c39fda984ef80af65df02a1132cf25e2c6fb884"
   },
   "poses/lean_in.m4a": {
-   "bytes": 25625,
-   "sha256": "c9b6cae2cd66aa0e607c0674e1b601cb614b2ca3293866e310212ebb465f4df7"
+   "bytes": 27260,
+   "sha256": "6eadcbb977961cefdbcb0055fd28d55947a23c19e5bf30712cce0e1a53218122"
   }
  }
 }

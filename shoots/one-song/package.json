@@ -48,7 +48,7 @@
  "poses": [
   {
    "id": "check_time",
-   "line": "Check the time. Politely.",
+   "line": "Tap your wrist.",
    "text": "Can't stay",
    "image": "poses/check_time.jpg",
    "framing": "close_up",
@@ -56,7 +56,7 @@
   },
   {
    "id": "head_nod",
-   "line": "Nod along. Barely.",
+   "line": "Nod along. That's it.",
    "text": "Not bad",
    "image": "poses/head_nod.jpg",
    "framing": "close_up",
@@ -65,7 +65,7 @@
   },
   {
    "id": "finger_snap",
-   "line": "Snap. Keep it casual.",
+   "line": "Snap. And again.",
    "text": "Still leaving",
    "image": "poses/finger_snap.jpg",
    "framing": "close_up",
@@ -74,7 +74,7 @@
   },
   {
    "id": "one_more",
-   "line": "One finger. One more.",
+   "line": "Just one more.",
    "text": "Fine, one",
    "image": "poses/one_more.jpg",
    "framing": "close_up",
@@ -82,7 +82,7 @@
   },
   {
    "id": "shoulder_groove",
-   "line": "Now let the shoulders in.",
+   "line": "Shoulders. Feel it.",
    "text": "Oh, this one",
    "image": "poses/shoulder_groove.jpg",
    "framing": "close_up",
@@ -91,7 +91,7 @@
   },
   {
    "id": "laugh",
-   "line": "Laugh. You're staying.",
+   "line": "Laugh. I'm very funny.",
    "text": "What time?",
    "image": "poses/laugh.jpg",
    "framing": "close_up",
@@ -99,7 +99,7 @@
   },
   {
    "id": "hands_up",
-   "line": "Hands up. Sway!",
+   "line": "Hands up. Sway.",
    "text": "Staying",
    "image": "poses/hands_up.jpg",
    "framing": "close_up",
@@ -316,32 +316,32 @@
    "sha256": "8b73c776c25ca429d7f09d13a7f6d29202f89f7d1e515d0557fb5f2db92c528d"
   },
   "poses/check_time.m4a": {
-   "bytes": 23525,
-   "sha256": "ffedf1daac7946729bdc33a0f11fb76aafa67be089c170d5de28172c74f8d729"
+   "bytes": 18207,
+   "sha256": "8e33cce37cef821841ce1980197931aa5275cba635335385a6ca5a56c3f9bb8b"
   },
   "poses/head_nod.m4a": {
-   "bytes": 27795,
-   "sha256": "107a0faf9b1eebf36ceb88b8308c778a520ecc2d3702728fcf028257deed6bab"
+   "bytes": 30859,
+   "sha256": "2f8f5c3940d3a6816fa6a178f563d4a041c429843a3e1c464ae65e52baca50af"
   },
   "poses/finger_snap.m4a": {
-   "bytes": 27002,
-   "sha256": "de72651300323806a1616814742d0c32585af039cde113ca27ebdda1c448766f"
+   "bytes": 30164,
+   "sha256": "583c5be4b5a31e11fcbef6268a5094ed5634e2e38dd9ca8e90a2976a3ee43daa"
   },
   "poses/one_more.m4a": {
-   "bytes": 34204,
-   "sha256": "a2f9408abf227b129ed905570a815df3567ddc5f03e2799a34990087f5b5aed7"
+   "bytes": 18733,
+   "sha256": "f7d642403425b41d917db62375377229e94e596ea313feeffe351e1615d279fb"
   },
   "poses/shoulder_groove.m4a": {
-   "bytes": 28561,
-   "sha256": "1aaa5343981d53bb676d587dab09b62f0ab4c696fbedbbae8a5a1243eac315dd"
+   "bytes": 26126,
+   "sha256": "9be0661074b5c8e58846363e8e159a134fa684ce2f289bf338344ec2a44b54bf"
   },
   "poses/laugh.m4a": {
-   "bytes": 43056,
-   "sha256": "4a47d9149888bae837d8135615647f149f8fc941dd8c3b0c1661d6beee7c6620"
+   "bytes": 30110,
+   "sha256": "f533a58869d3e4f513e8f76f3de73f28119b5498b1a675bc17a406c7fca4b81d"
   },
   "poses/hands_up.m4a": {
-   "bytes": 21379,
-   "sha256": "a740d4b40b1d336d4a386338316fb6e0e112e5c198c2acc9212302fc95114c41"
+   "bytes": 32849,
+   "sha256": "fc4469dda041007e3b6156110d2ac1ca5dc45407be26c6f53813fb146c671d07"
   }
  }
 }
