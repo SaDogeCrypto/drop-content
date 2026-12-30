@@ -241,14 +241,23 @@ def changed_packages(root, since):
     return sorted(f for f in folders if os.path.isdir(os.path.join(root, f)))
 
 
+def refreshed(root):
+    """Shoots whose clips were swapped on purpose: id -> fingerprint of the exact new package.json."""
+    path = os.path.join(root, "schema", "refreshed.json")
+    return read_json(read(path)) if os.path.isfile(path) else {}
+
+
 def validate(root, now, since=None):
     """Check the whole repo. Yields (name, errors, warnings)."""
     changed = changed_packages(root, since) if since else []
+    meant = refreshed(root)
     for kind, look in (("shoots", check_package), ("samples", check_samples)):
         for folder in sorted(p for p in glob.glob(os.path.join(root, kind, "*")) if os.path.isdir(p)):
             name = "%s/%s" % (kind, os.path.basename(folder))
             errors, warns = look(folder)
-            if name in changed:
+            recipe = os.path.join(folder, "package.json")
+            on_purpose = kind == "shoots" and os.path.isfile(recipe) and meant.get(os.path.basename(folder)) == hashlib.sha256(read(recipe)).hexdigest()
+            if name in changed and not on_purpose:
                 errors.append("what is published never changes. Give the new version a new id")
             yield name, errors, warns
     lists = [LIVE] + sorted(os.path.relpath(p, root) for p in glob.glob(os.path.join(root, "staging", "*.json")))

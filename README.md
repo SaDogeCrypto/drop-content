@@ -16,7 +16,7 @@ Served by GitHub Pages at `https://sadogecrypto.github.io/drop-content/`. **What
 ## Rules
 
 - Run `python schema/validate.py` before you merge anything. It also runs on every pull request. Do not merge a failing one.
-- **A published package or sample never changes.** Phones already have it. Give a fixed version a new id.
+- **A published package or sample never changes.** Phones already have it. Give a fixed version a new id. The one exception is new pictures and clips of the model: `schema/refreshed.json` names the exact new package, and phones download it again.
 - List the next two shoots before they start, so phones can download them and switch on time by themselves.
 - Keep at least one finished shoot in `spares`. The rollback uses it, and it fills in when a new shoot is late.
 - Keep secrets, pipeline code and drafts out of this repo. It is public. So is a package that no list mentions yet.
