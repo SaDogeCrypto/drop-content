@@ -276,12 +276,12 @@
    "sha256": "7615b8d1fe642302cc94361ed277893dc2bf6d014c0e60d1dacd98ae4dd22c54"
   },
   "poses/head_nod.jpg": {
-   "bytes": 192926,
-   "sha256": "55b18f3800fd4d1fee751c96d26d60e1f98fd3c94a3b3c384055d383126e5c2a"
+   "bytes": 194204,
+   "sha256": "44611138bb7b3c7c57ab74dcc5abf864e19bd2ff650a584b13955bd71adaeab0"
   },
   "poses/head_nod.mp4": {
-   "bytes": 496336,
-   "sha256": "3cef56957de7bad33703ea5d4772cc3987c762134b3243dfa757d9b7e78fc5f1"
+   "bytes": 499913,
+   "sha256": "146e193a087161ca7c05c04e16045c9b6339186c1e8c0994c1916326ed918707"
   },
   "poses/finger_snap.jpg": {
    "bytes": 152388,
@@ -308,12 +308,12 @@
    "sha256": "843ef1304ab94336a971dbd34018d074d34ec720f5e1982e003a7ce2315090d6"
   },
   "poses/hands_up.jpg": {
-   "bytes": 142385,
-   "sha256": "c302251628c44cb2d704e57e1246a0ab43cf8212a61cfc6653f7a10d5a564d14"
+   "bytes": 125729,
+   "sha256": "5c1fdfb5ca2d9a30cbb8f63e7e6bc13842b9fe763eb1b2cdb02106988accd53a"
   },
   "poses/hands_up.mp4": {
-   "bytes": 514187,
-   "sha256": "607b1e827089c9e5b02d0a78ffa4bf01a6b6c92ae960de627dfeb22a73677015"
+   "bytes": 573359,
+   "sha256": "8b73c776c25ca429d7f09d13a7f6d29202f89f7d1e515d0557fb5f2db92c528d"
   },
   "poses/check_time.m4a": {
    "bytes": 23525,

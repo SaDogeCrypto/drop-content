@@ -254,12 +254,12 @@
    "sha256": "7550d111073f940b992032331f41f5fb9947feb3b08f84e26116c4a90b12de67"
   },
   "poses/slow_turn.jpg": {
-   "bytes": 146070,
-   "sha256": "730c065b033f3c89c2a4705984175121117049b50e41efedfaf55b8296024e59"
+   "bytes": 164954,
+   "sha256": "ec5a0f42508aa8956ff54059a7332ed2214b0da1032a4a0e1e369f205f4a8c4f"
   },
   "poses/slow_turn.mp4": {
-   "bytes": 485241,
-   "sha256": "aba1dbd80d6206f34fc08f3dc2d4510385e924ab8c4af0e7060f6bebfbba49ff"
+   "bytes": 586169,
+   "sha256": "deb7c1e7dbc1e633cdbe78a0ea71cfb59cfb6ee706bd9a2023f5d1f9d3b86e1d"
   },
   "poses/lean_in.jpg": {
    "bytes": 195924,

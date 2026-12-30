@@ -305,12 +305,12 @@
    "sha256": "13dce086fb0c73750a5524732c8e795c873f3b6a4b02828585435ea09ae17f55"
   },
   "poses/side_sway.jpg": {
-   "bytes": 175356,
-   "sha256": "89267a963b1cd476e63aee6d566d7e29017007531f3fd06163a7bfd917e7261c"
+   "bytes": 160854,
+   "sha256": "9c577b9961f7b3f03a233938831ee6da36ac2c6c6a18c3173c76a52753ccd887"
   },
   "poses/side_sway.mp4": {
-   "bytes": 595777,
-   "sha256": "d9d400694da2e369c99b4739cb9ccefc6005985e5294c21a45b5099600ebd1fe"
+   "bytes": 526234,
+   "sha256": "fc9f5912ddeac97be64f89760692229d80ce1ee552bb61173c41f2a2c1c71dd3"
   },
   "poses/over_shoulder.jpg": {
    "bytes": 153366,
@@ -321,20 +321,20 @@
    "sha256": "2e30eeabff2c237885aa400103e1e2480a7e6dca39f6dc9a4502c4c1c8181147"
   },
   "poses/dance_hold.jpg": {
-   "bytes": 131683,
-   "sha256": "ef0588a57e0418b32e3037ce4b7777446d4e0d0e483e28d04ae6e2badf88e090"
+   "bytes": 142416,
+   "sha256": "0d2eee3cbd5fcebfeeca07f52126ae01771e56f63f1d3655ee45ed03e0da95fd"
   },
   "poses/dance_hold.mp4": {
-   "bytes": 417565,
-   "sha256": "cb980f57c39bf6fb407e66a7a162b7c8b619b35e3fd53b86172aad6a467284a1"
+   "bytes": 498404,
+   "sha256": "d06c1e427a6e6df1639763ee33977657b8dcbc529c55eeffeba1bc3612e3baac"
   },
   "poses/nestle_in.jpg": {
-   "bytes": 150108,
-   "sha256": "a5e738d480d14807f7250c5447e76905947b152edbaded38553d365a0096b01e"
+   "bytes": 137906,
+   "sha256": "713a27c3fd4f85048cc27fd4ffc9ec4ac96a34bc73d6946f3b6026d510942dfc"
   },
   "poses/nestle_in.mp4": {
-   "bytes": 415888,
-   "sha256": "7e953ddec231c9768631fcba82516673dfc8ba0368cb77bdfb2f9d656f188eb9"
+   "bytes": 451409,
+   "sha256": "7c22eccba199d4e602976461783ed73b356b8c03a118c85bafd598a3119f09c8"
   },
   "poses/big_smile.m4a": {
    "bytes": 29652,
