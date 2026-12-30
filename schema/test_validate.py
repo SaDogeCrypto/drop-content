@@ -183,6 +183,13 @@ class Repo(Base):
         code, out = self.main("--since", "base")
         self.assertEqual(code, 1)
         self.assertIn("never changes", out)
+        # a refresh has to name the exact new version
+        fx.write(os.path.join(self.root, "schema", "refreshed.json"), b'{"w1": "%s"}' % (b"0" * 64))
+        self.assertEqual(self.main("--since", "base")[0], 1)
+        with open(os.path.join(self.root, "shoots", "w1", "package.json"), "rb") as f:
+            mark = hashlib.sha256(f.read()).hexdigest()
+        fx.write(os.path.join(self.root, "schema", "refreshed.json"), json.dumps({"w1": mark}).encode())
+        self.assertEqual(self.main("--since", "base")[0], 0)
         shutil.rmtree(os.path.join(self.root, "shoots", "w1"))
         git("commit", "-qam", "four")
         self.assertEqual(self.main("--since", "base")[0], 0)
