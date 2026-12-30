@@ -242,9 +242,14 @@ def changed_packages(root, since):
 
 
 def refreshed(root):
-    """Shoots whose clips were swapped on purpose: id -> fingerprint of the exact new package.json."""
+    """What was swapped on purpose: "id" -> fingerprint of the exact new package.json, "samples/id" -> of the exact new videos."""
     path = os.path.join(root, "schema", "refreshed.json")
     return read_json(read(path)) if os.path.isfile(path) else {}
+
+
+def videos_mark(folder):
+    """One fingerprint for all the videos in a samples folder."""
+    return hashlib.sha256("".join("%s %s\n" % (n, hashlib.sha256(read(os.path.join(folder, n))).hexdigest()) for n in sorted(os.listdir(folder))).encode()).hexdigest()
 
 
 def validate(root, now, since=None):
@@ -256,7 +261,10 @@ def validate(root, now, since=None):
             name = "%s/%s" % (kind, os.path.basename(folder))
             errors, warns = look(folder)
             recipe = os.path.join(folder, "package.json")
-            on_purpose = kind == "shoots" and os.path.isfile(recipe) and meant.get(os.path.basename(folder)) == hashlib.sha256(read(recipe)).hexdigest()
+            if kind == "shoots":
+                on_purpose = os.path.isfile(recipe) and meant.get(os.path.basename(folder)) == hashlib.sha256(read(recipe)).hexdigest()
+            else:
+                on_purpose = not errors and meant.get(name) == videos_mark(folder)
             if name in changed and not on_purpose:
                 errors.append("what is published never changes. Give the new version a new id")
             yield name, errors, warns
