@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updatedAt": "2026-12-30T03:21:46Z",
+  "updatedAt": "2026-12-30T04:45:25Z",
   "blocked": [
     "the-good-side"
   ],
@@ -25,13 +25,13 @@
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/take-it-in/main.mp4",
-          "sha256": "d62ea9f78e585672fbd2a9a98374e72c52ab99b34b6b7f528f2a788d86e8d588",
-          "bytes": 1022315
+          "sha256": "44ae7154d9514e0c1f1af0357efd8084583ec36f6fda0451e7cf1f2c7991854d",
+          "bytes": 1065827
         },
         "backup": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/take-it-in/backup.mp4",
-          "sha256": "5d8cbc29307731b2d22651d9ff31d381e5cb4679e2e69fd648cbb1f35e7c561c",
-          "bytes": 915735
+          "sha256": "f89c2f24a24191bbb953a04858b840cd3120b43c223153e82dfab8231d3e3600",
+          "bytes": 925875
         }
       },
       "needsApp": "1.1"
@@ -47,13 +47,13 @@
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/one-song/main.mp4",
-          "sha256": "e0720a12d9aba31a6750e7771d3001a6d9008ef90fa39a156aa0df1c5749b761",
-          "bytes": 1050519
+          "sha256": "fdc4e216605ec0bf716d28007573bf66c9437342c088bfeaf4eee06f3f752db0",
+          "bytes": 1028094
         },
         "backup": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/one-song/backup.mp4",
-          "sha256": "29e34aa27fc4e7fd03ab428f001e08ccbe2dbd05b7e54c5ffb4459cd62465249",
-          "bytes": 1052361
+          "sha256": "b45ae1d60699cfbce7d819ae32286ea28031a3493abcd1fb34ba420085807e61",
+          "bytes": 1033532
         }
       },
       "needsApp": "1.1"
@@ -69,13 +69,13 @@
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/chair-dancing/main.mp4",
-          "sha256": "97c008962fa8b06b3d7f4c7a92afcf40fa19a555c15ff000783ce6916a79196a",
-          "bytes": 1711193
+          "sha256": "bc2d2161e4078ec941bc4151dc3c9ab87c83611d3366caccd459a12a75f18bc2",
+          "bytes": 1796959
         },
         "backup": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/chair-dancing/backup.mp4",
-          "sha256": "7b7782c14a8f35b1a85484ac6df914abacdc93ba76542a7f4a48adf2f384681d",
-          "bytes": 1836505
+          "sha256": "aac949beb8d8081dd027e0c74516b62c8bd70c1393965e6937f50e285c415fee",
+          "bytes": 1935628
         }
       },
       "needsApp": "1.1"
@@ -91,13 +91,13 @@
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/still-dancing/main.mp4",
-          "sha256": "243f02384d9e7b285f0676e6164df4605ecc6e42aad6eeb292ef955eae35bc6f",
-          "bytes": 1640016
+          "sha256": "bb6ba0a0540b029a4b05bc84a21c3fa3afb36dad342071ce5f3e4ead8ff81adf",
+          "bytes": 1763383
         },
         "backup": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/still-dancing/backup.mp4",
-          "sha256": "6af1856d93c6fe28fdc708ece1c059b5bfd054ce6d4481d3e0438856375eedeb",
-          "bytes": 1642443
+          "sha256": "a34a9832533076e88af8851863db907c3b7fbb9605069756846596926ae0b56d",
+          "bytes": 1762189
         }
       },
       "needsApp": "1.1"
@@ -113,13 +113,13 @@
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/last-shot/main.mp4",
-          "sha256": "f0fef772d6cf9c180143d06ecd02a899ead1033fc71842f7c02f24bf591f14a7",
-          "bytes": 1269337
+          "sha256": "1e7d1550df7f40e65f0a4df8f3a21320db8426824587b9da295e0ca51a7bdbf7",
+          "bytes": 1242923
         },
         "backup": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/last-shot/backup.mp4",
-          "sha256": "a329b0e6600ceb4731d47e922e320a276a8290e586fefaa12a321d4cdd0931e5",
-          "bytes": 1264188
+          "sha256": "c891864250c112934f3fbb449fb8edb47697894b77dceb6bc31da92a520b086a",
+          "bytes": 1248752
         }
       },
       "needsApp": "1.1"
@@ -135,13 +135,13 @@
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/rain-check/main.mp4",
-          "sha256": "f9ff1d36f29c8452589d182830ffa6b98466c7aa682e30d7cc7abfde5423f9a4",
-          "bytes": 1193331
+          "sha256": "e0075e0bf672443ea10f3bd6f85c1beee44bd60173b0b72957cf54d7c8aa5570",
+          "bytes": 1126027
         },
         "backup": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/rain-check/backup.mp4",
-          "sha256": "cc876a0f3558c0c0589f1ea79dc7261b38650f0941e10c0544a6bc98873d7a83",
-          "bytes": 1208777
+          "sha256": "5e8d66ae673e2bc0fb266a8238c67a3ae0dd8d1177e52bdfe93118a311654831",
+          "bytes": 1138667
         }
       },
       "needsApp": "1.1"
@@ -157,13 +157,13 @@
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/parting-kiss/main.mp4",
-          "sha256": "4cb4ed4abe1a1d298c00c1606c6698a2b9c1299f9a07be9c24a2e6844f70f29f",
-          "bytes": 1385908
+          "sha256": "3c899564fcbfcdabe7e1ca7280be0f8ec56efa3ffd0bf23639120ab6c95642f6",
+          "bytes": 1441435
         },
         "backup": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/parting-kiss/backup.mp4",
-          "sha256": "76c587a028e6115eb5d210ed2b3750d3dde39ad79f11e961b9bcb49ea26018b1",
-          "bytes": 1362294
+          "sha256": "03454ed58bbf65eb9835bd1b5267952147d1ad88e076df58e153d21542bc2960",
+          "bytes": 1421368
         }
       },
       "needsApp": "1.1"
@@ -179,13 +179,13 @@
       "samples": {
         "main": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/do-go-on/main.mp4",
-          "sha256": "106ebf03840b15439931a98bdb6b60d1747aa1e33b23c97521ad0618224b519d",
-          "bytes": 1387817
+          "sha256": "0924b99fa4d498a09ac7f2509d00f1ef2e3047ec07ea1ac207b9ed74a770826f",
+          "bytes": 1328473
         },
         "backup": {
           "url": "https://sadogecrypto.github.io/drop-content/samples/do-go-on/backup.mp4",
-          "sha256": "ab4fcf0a21af4d32cc6eebb7e4062ab7dc3034c42afcaee6647bf84b66947b3f",
-          "bytes": 1395020
+          "sha256": "6356beed296702952103348165cf24b47c41e5f1edb952907478d4841ff22295",
+          "bytes": 1331130
         }
       },
       "needsApp": "1.1"
