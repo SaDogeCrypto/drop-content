@@ -204,7 +204,10 @@ def check(p):
     seq = [q for q in pics if q["layout"] == "full"]
     for x, y in zip(seq, seq[1:]):
         if (x["pose"], x["crop"], x["show"]) == (y["pose"], y["crop"], y["show"]): warns.append("%s repeats with the same crop at %.2f s" % (y["pose"], y["start"]))
-    used = {x[k] for x in p["poses"] for k in ("image", "voice", "clip") if k in x} | {o["image"] for o in p["style"]["overlays"]} | ({p["sound"]["thumbnail"]} if "thumbnail" in p["sound"] else set())
+    used = {x[k] for x in p["poses"] for k in ("image", "voice", "clip") if k in x} | {o["image"] for o in p["style"]["overlays"]} | ({p["sound"]["thumbnail"]} if "thumbnail" in p["sound"] else set()) | {p[k][f] for k in ("opening", "closing") for f in ("voice", "image") if f in p.get(k, {})}
+    for k in ("opening", "closing"):
+        if not p.get(k, {}).get("voice", ".m4a").endswith((".m4a", ".mp3")): errs.append("%s: voice must be an m4a or mp3" % k)
+    if not p.get("opening", {}).get("image", ".jpg").endswith((".jpg", ".png")): errs.append("opening: image must be a jpg or png")
     for x in p["poses"]:
         if not x["image"].endswith((".jpg", ".png")): errs.append("%s: image must be a jpg or png" % x["id"])
         if "clip" in x and not x["clip"].endswith(".mp4"): errs.append("%s: clip must be an mp4" % x["id"])
