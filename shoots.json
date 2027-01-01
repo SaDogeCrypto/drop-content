@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "updatedAt": "2026-12-31T20:13:03Z",
+  "updatedAt": "2027-01-01T02:46:50Z",
   "blocked": [
     "the-good-side"
   ],
@@ -103,77 +103,11 @@
       "needsApp": "1.1"
     },
     {
-      "id": "last-shot",
-      "name": "Last shot",
-      "tagline": "Give me your biggest poses. The second you stop posing, that's the shot.",
-      "startsAt": "2027-01-05T00:00:00Z",
-      "endsAt": "2027-01-22T00:00:00Z",
-      "package": "https://sadogecrypto.github.io/drop-content/shoots/last-shot/package.json",
-      "sha256": "4c41ececead9c1745ccf077c5bc50c227972da0c64eeecec5ec1e3421acad908",
-      "samples": {
-        "main": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/last-shot/main.mp4",
-          "sha256": "1e7d1550df7f40e65f0a4df8f3a21320db8426824587b9da295e0ca51a7bdbf7",
-          "bytes": 1242923
-        },
-        "backup": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/last-shot/backup.mp4",
-          "sha256": "c891864250c112934f3fbb449fb8edb47697894b77dceb6bc31da92a520b086a",
-          "bytes": 1248752
-        }
-      },
-      "needsApp": "1.1"
-    },
-    {
-      "id": "rain-check",
-      "name": "Rain check",
-      "tagline": "You just got out of your plans. Look how well you're taking it.",
-      "startsAt": "2027-01-08T00:00:00Z",
-      "endsAt": "2027-01-26T00:00:00Z",
-      "package": "https://sadogecrypto.github.io/drop-content/shoots/rain-check/package.json",
-      "sha256": "8471df723611b9ff2ec4959d4baa20d3c76904cc003a548fc81f341fc601587d",
-      "samples": {
-        "main": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/rain-check/main.mp4",
-          "sha256": "4e9d4c13deecec6e02450298057567637fbcb326e5c99a3d34029e1e352c474c",
-          "bytes": 1114770
-        },
-        "backup": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/rain-check/backup.mp4",
-          "sha256": "5e8d66ae673e2bc0fb266a8238c67a3ae0dd8d1177e52bdfe93118a311654831",
-          "bytes": 1138667
-        }
-      },
-      "needsApp": "1.1"
-    },
-    {
-      "id": "parting-kiss",
-      "name": "Parting kiss",
-      "tagline": "Keep them guessing about that kiss. When it comes, make it a goodbye.",
-      "startsAt": "2027-01-12T00:00:00Z",
-      "endsAt": "2027-01-29T00:00:00Z",
-      "package": "https://sadogecrypto.github.io/drop-content/shoots/parting-kiss/package.json",
-      "sha256": "f2f19c6f70aa728c831f7ad507bc417cf41ef489ad7468887ee841b00936e995",
-      "samples": {
-        "main": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/parting-kiss/main.mp4",
-          "sha256": "3c899564fcbfcdabe7e1ca7280be0f8ec56efa3ffd0bf23639120ab6c95642f6",
-          "bytes": 1441435
-        },
-        "backup": {
-          "url": "https://sadogecrypto.github.io/drop-content/samples/parting-kiss/backup.mp4",
-          "sha256": "03454ed58bbf65eb9835bd1b5267952147d1ad88e076df58e153d21542bc2960",
-          "bytes": 1421368
-        }
-      },
-      "needsApp": "1.1"
-    },
-    {
       "id": "do-go-on",
       "name": "Do go on",
       "tagline": "Someone's saying nice things. Wave them off, then make sure they keep going.",
-      "startsAt": "2027-01-15T00:00:00Z",
-      "endsAt": "2027-02-02T00:00:00Z",
+      "startsAt": "2027-01-05T00:00:00Z",
+      "endsAt": "2027-01-22T00:00:00Z",
       "package": "https://sadogecrypto.github.io/drop-content/shoots/do-go-on/package.json",
       "sha256": "37df4b3321d28a93c0ddafdda466c0a2f2a820e334e5420d0865e684db81090a",
       "samples": {
