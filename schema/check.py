@@ -204,7 +204,11 @@ def check(p):
     seq = [q for q in pics if q["layout"] == "full"]
     for x, y in zip(seq, seq[1:]):
         if (x["pose"], x["crop"], x["show"]) == (y["pose"], y["crop"], y["show"]): warns.append("%s repeats with the same crop at %.2f s" % (y["pose"], y["start"]))
-    used = {x[k] for x in p["poses"] for k in ("image", "voice", "clip") if k in x} | {o["image"] for o in p["style"]["overlays"]} | ({p["sound"]["thumbnail"]} if "thumbnail" in p["sound"] else set()) | {p[k][f] for k in ("opening", "closing") for f in ("voice", "image") if f in p.get(k, {})}
+    used = {x[k] for x in p["poses"] for k in ("image", "voice", "clip") if k in x} | {o["image"] for o in p["style"]["overlays"]} | ({p["sound"]["thumbnail"]} if "thumbnail" in p["sound"] else set()) | {p[k][f] for k in ("opening", "closing") for f in ("voice", "image") if f in p.get(k, {})} | {r["voice"] for r in p.get("reactions", []) if "voice" in r}
+    there = [x["pose"] for x in p.get("reactions", [])]
+    if set(there) - {x["id"] for x in p["poses"]}: errs.append("reactions: there is no pose %s" % ", ".join(sorted(set(there) - {x["id"] for x in p["poses"]})))
+    if len(set(there)) < len(there): errs.append("reactions: a pose has more than one")
+    if any(not r.get("voice", ".m4a").endswith((".m4a", ".mp3")) for r in p.get("reactions", [])): errs.append("reactions: voice must be an m4a or mp3")
     for k in ("opening", "closing"):
         if not p.get(k, {}).get("voice", ".m4a").endswith((".m4a", ".mp3")): errs.append("%s: voice must be an m4a or mp3" % k)
     if not p.get("opening", {}).get("image", ".jpg").endswith((".jpg", ".png")): errs.append("opening: image must be a jpg or png")

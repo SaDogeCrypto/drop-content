@@ -1192,6 +1192,43 @@
         ]
       }
     },
+    "reactions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pose",
+          "when",
+          "line"
+        ],
+        "properties": {
+          "pose": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "when": {
+            "enum": [
+              "during",
+              "after"
+            ]
+          },
+          "line": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "voice": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
     "closing": {
       "type": "object",
       "additionalProperties": false,
